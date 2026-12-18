@@ -1,0 +1,744 @@
+{
+  "sample_seed": 20261218,
+  "selection": "One named OSM highway way of at least 65 metres sampled independently per official GCC zone, midpoint by length; no selection based on matching output.",
+  "review_method": "Visual overlay of source road geometries with independent name and network correspondence. Five unresolved source discrepancies excluded from metrics; no field measurements.",
+  "sample_size": 15,
+  "verified_count": 10,
+  "results": [
+    {
+      "zone": "I",
+      "osm_id": "way/1432700519",
+      "osm_name": "Sp Koil 2nd Street",
+      "point": [
+        80.30292633348984,
+        13.166521097246237
+      ],
+      "osm_source_id": "706b20059f375bddad319e380d71a894804bf4257bac9e91c9960f1655695c12",
+      "candidates": [
+        {
+          "segment": "gcc-road:27112:1",
+          "road": "gcc-road:27112",
+          "name": "COLONYCHERY HIGH ROAD",
+          "distance": 5.765,
+          "source_id": "0220711123c4dd9d8a97a9328f4b63ed45d9af8dfc7365419fb1f63b34e8fb58"
+        },
+        {
+          "segment": "gcc-road:56296:1",
+          "road": "gcc-road:56296",
+          "name": "PERIYAR NAGAR MAIN 2ND STREET",
+          "distance": 9.811,
+          "source_id": "bab9a955cbe52ff1e58e12fd5598f925f133ab37bf94a37953da9dced6d78630"
+        },
+        {
+          "segment": "gcc-road:24580:1",
+          "road": "gcc-road:24580",
+          "name": "SRINIVASAPERUMAL KOIL LANE 1STREET",
+          "distance": 41.203,
+          "source_id": "260b6562091a8ab116135bd51461c5c471c036a68a5d6b88930128bf77c6f034"
+        },
+        {
+          "segment": "gcc-road:23496:1",
+          "road": "gcc-road:23496",
+          "name": "SRINIVASA PERUMAL KOIL 2ND STREET",
+          "distance": 46.793,
+          "source_id": "260b6562091a8ab116135bd51461c5c471c036a68a5d6b88930128bf77c6f034"
+        },
+        {
+          "segment": "gcc-road:29244:1",
+          "road": "gcc-road:29244",
+          "name": "SRINIVASA PERUMAL KOIL 1ST STREET",
+          "distance": 48.762,
+          "source_id": "0220711123c4dd9d8a97a9328f4b63ed45d9af8dfc7365419fb1f63b34e8fb58"
+        }
+      ],
+      "expected": null,
+      "review_notes": "OSM SP Koil name and parallel GCC Colonychery high road geometry disagree; alias not documented.",
+      "ground_truth_status": "UNRESOLVED",
+      "predicted": null,
+      "outcome": "MULTIPLE_CANDIDATES",
+      "baseline_predicted": null,
+      "baseline_outcome": "MULTIPLE_CANDIDATES",
+      "probable": null
+    },
+    {
+      "zone": "II",
+      "osm_id": "way/30738891",
+      "osm_name": "Sadayankuppam Road",
+      "point": [
+        80.28239924350514,
+        13.18324885947487
+      ],
+      "osm_source_id": "706b20059f375bddad319e380d71a894804bf4257bac9e91c9960f1655695c12",
+      "candidates": [
+        {
+          "segment": "gcc-road:27611:1",
+          "road": "gcc-road:27611",
+          "name": "BURMA NAGAR 10TH STREET",
+          "distance": 4.114,
+          "source_id": "0220711123c4dd9d8a97a9328f4b63ed45d9af8dfc7365419fb1f63b34e8fb58"
+        },
+        {
+          "segment": "gcc-road:92677:1",
+          "road": "gcc-road:92677",
+          "name": "Sadayankuppam Main Road",
+          "distance": 6.114,
+          "source_id": "a4bd2ef030cfa0369e2119f67543424c3b52e4969afa8ab49053941360b9e77f"
+        },
+        {
+          "segment": "gcc-road:25235:1",
+          "road": "gcc-road:25235",
+          "name": "BURMA NAGAR 12TH STREET",
+          "distance": 6.343,
+          "source_id": "260b6562091a8ab116135bd51461c5c471c036a68a5d6b88930128bf77c6f034"
+        },
+        {
+          "segment": "gcc-road:26487:1",
+          "road": "gcc-road:26487",
+          "name": "BURMA NAGAR 11TH STREET",
+          "distance": 23.768,
+          "source_id": "0220711123c4dd9d8a97a9328f4b63ed45d9af8dfc7365419fb1f63b34e8fb58"
+        },
+        {
+          "segment": "gcc-road:27613:1",
+          "road": "gcc-road:27613",
+          "name": "BURMA NAGAR 9TH STREET",
+          "distance": 33.577,
+          "source_id": "0220711123c4dd9d8a97a9328f4b63ed45d9af8dfc7365419fb1f63b34e8fb58"
+        },
+        {
+          "segment": "gcc-road:23628:1",
+          "road": "gcc-road:23628",
+          "name": "BURMA NAGAR 13TH STREET",
+          "distance": 35.143,
+          "source_id": "260b6562091a8ab116135bd51461c5c471c036a68a5d6b88930128bf77c6f034"
+        }
+      ],
+      "expected": "gcc-road:92677",
+      "review_notes": "OSM Sadayankuppam Road follows named GCC main road; crossing Burma Nagar streets have distinct direction.",
+      "ground_truth_status": "VERIFIED_DOCUMENTARY",
+      "predicted": null,
+      "outcome": "MULTIPLE_CANDIDATES",
+      "baseline_predicted": null,
+      "baseline_outcome": "MULTIPLE_CANDIDATES",
+      "probable": "gcc-road:92677"
+    },
+    {
+      "zone": "III",
+      "osm_id": "way/389434787",
+      "osm_name": "Rajaji Street",
+      "point": [
+        80.23250792763605,
+        13.148892242299233
+      ],
+      "osm_source_id": "706b20059f375bddad319e380d71a894804bf4257bac9e91c9960f1655695c12",
+      "candidates": [
+        {
+          "segment": "gcc-road:80822:3",
+          "road": "gcc-road:80822",
+          "name": "RAJAJI ST",
+          "distance": 27.114,
+          "source_id": "dc092a17ff99357e6cace33406adcf0a9b98062b6e2b1953597123bc1b32da86"
+        },
+        {
+          "segment": "gcc-road:92985:1",
+          "road": "gcc-road:92985",
+          "name": "Rajaji Street Opposite CPS School",
+          "distance": 35.091,
+          "source_id": "a4bd2ef030cfa0369e2119f67543424c3b52e4969afa8ab49053941360b9e77f"
+        },
+        {
+          "segment": "gcc-road:72997:1",
+          "road": "gcc-road:72997",
+          "name": "S.V. KOIL ST",
+          "distance": 42.887,
+          "source_id": "84cf2654622a248937589d3c8972dcdd2545d79a2dedf79328c0383445a58da0"
+        },
+        {
+          "segment": "gcc-road:80822:1",
+          "road": "gcc-road:80822",
+          "name": "RAJAJI ST",
+          "distance": 45.747,
+          "source_id": "dc092a17ff99357e6cace33406adcf0a9b98062b6e2b1953597123bc1b32da86"
+        }
+      ],
+      "expected": null,
+      "review_notes": "OSM Rajaji Street is approximately 27 m east of parallel GCC Rajaji Street; cannot resolve source discrepancy.",
+      "ground_truth_status": "UNRESOLVED",
+      "predicted": null,
+      "outcome": "REQUIRES_MANUAL_REVIEW",
+      "baseline_predicted": null,
+      "baseline_outcome": "REQUIRES_MANUAL_REVIEW",
+      "probable": null
+    },
+    {
+      "zone": "IV",
+      "osm_id": "way/206674793",
+      "osm_name": "8th Cross Road",
+      "point": [
+        80.26080915,
+        13.1214628
+      ],
+      "osm_source_id": "706b20059f375bddad319e380d71a894804bf4257bac9e91c9960f1655695c12",
+      "candidates": [
+        {
+          "segment": "gcc-road:6502:2",
+          "road": "gcc-road:6502",
+          "name": "7th Cross Road",
+          "distance": 3.338,
+          "source_id": "bab9a955cbe52ff1e58e12fd5598f925f133ab37bf94a37953da9dced6d78630"
+        },
+        {
+          "segment": "gcc-road:4376:1",
+          "road": "gcc-road:4376",
+          "name": "6th Cross Road",
+          "distance": 44.01,
+          "source_id": "eb223e2864eb22cc00c0f8b031c8450fa6c53dffada0e6d7a065f7e416518b92"
+        },
+        {
+          "segment": "gcc-road:4377:1",
+          "road": "gcc-road:4377",
+          "name": "8th Cross Road",
+          "distance": 49.487,
+          "source_id": "eb223e2864eb22cc00c0f8b031c8450fa6c53dffada0e6d7a065f7e416518b92"
+        }
+      ],
+      "expected": null,
+      "review_notes": "OSM 8th Cross Road overlays the official 7th Cross Road while official 8th Cross Road is a different parallel street.",
+      "ground_truth_status": "UNRESOLVED",
+      "predicted": null,
+      "outcome": "REQUIRES_MANUAL_REVIEW",
+      "baseline_predicted": "gcc-road:6502",
+      "baseline_outcome": "AUTHORITY_ONLY",
+      "probable": null
+    },
+    {
+      "zone": "V",
+      "osm_id": "way/1540007941",
+      "osm_name": "Ethiraj Salai",
+      "point": [
+        80.25653938285669,
+        13.065849478621963
+      ],
+      "osm_source_id": "706b20059f375bddad319e380d71a894804bf4257bac9e91c9960f1655695c12",
+      "candidates": [
+        {
+          "segment": "gcc-road:11432:3",
+          "road": "gcc-road:11432",
+          "name": "Ethiraj Salai",
+          "distance": 1.568,
+          "source_id": "ca84e71992e761a1e1fb1aa2c026795da137806c4bf6161ae83a02d795875273"
+        },
+        {
+          "segment": "gcc-road:5252:1",
+          "road": "gcc-road:5252",
+          "name": "Ethiraj Lane",
+          "distance": 16.402,
+          "source_id": "bab9a955cbe52ff1e58e12fd5598f925f133ab37bf94a37953da9dced6d78630"
+        }
+      ],
+      "expected": "gcc-road:11432",
+      "review_notes": "Same road name and aligned geometry; Ethiraj Lane diverges at junction.",
+      "ground_truth_status": "VERIFIED_DOCUMENTARY",
+      "predicted": "gcc-road:11432",
+      "outcome": "AUTHORITY_ONLY",
+      "baseline_predicted": "gcc-road:11432",
+      "baseline_outcome": "AUTHORITY_ONLY",
+      "probable": null
+    },
+    {
+      "zone": "VI",
+      "osm_id": "way/206632046",
+      "osm_name": "Ayyalu Street",
+      "point": [
+        80.22942237836725,
+        13.125099739863268
+      ],
+      "osm_source_id": "706b20059f375bddad319e380d71a894804bf4257bac9e91c9960f1655695c12",
+      "candidates": [
+        {
+          "segment": "gcc-road:2411:1",
+          "road": "gcc-road:2411",
+          "name": "Vetri Nagar Extension 3rd Street Alias (Raghavan Street)",
+          "distance": 5.778,
+          "source_id": "260b6562091a8ab116135bd51461c5c471c036a68a5d6b88930128bf77c6f034"
+        },
+        {
+          "segment": "gcc-road:4449:1",
+          "road": "gcc-road:4449",
+          "name": "Ayyalu Street",
+          "distance": 8.11,
+          "source_id": "eb223e2864eb22cc00c0f8b031c8450fa6c53dffada0e6d7a065f7e416518b92"
+        },
+        {
+          "segment": "gcc-road:6555:2",
+          "road": "gcc-road:6555",
+          "name": "Vetri Nagar Extension 3rd Street Alias (Nagammal  Street)",
+          "distance": 40.325,
+          "source_id": "bab9a955cbe52ff1e58e12fd5598f925f133ab37bf94a37953da9dced6d78630"
+        }
+      ],
+      "expected": "gcc-road:4449",
+      "review_notes": "Named Ayyalu Street parallels and follows OSM geometry; nearest Vetri Nagar extension segment crosses it.",
+      "ground_truth_status": "VERIFIED_DOCUMENTARY",
+      "predicted": null,
+      "outcome": "MULTIPLE_CANDIDATES",
+      "baseline_predicted": null,
+      "baseline_outcome": "MULTIPLE_CANDIDATES",
+      "probable": null
+    },
+    {
+      "zone": "VII",
+      "osm_id": "way/306863368",
+      "osm_name": "Saraswathi Pandurangan Street",
+      "point": [
+        80.14441952332544,
+        13.121934982652958
+      ],
+      "osm_source_id": "706b20059f375bddad319e380d71a894804bf4257bac9e91c9960f1655695c12",
+      "candidates": [
+        {
+          "segment": "gcc-road:27439:1",
+          "road": "gcc-road:27439",
+          "name": "SARASWATHI  PANDURANGAN ST",
+          "distance": 4.157,
+          "source_id": "0220711123c4dd9d8a97a9328f4b63ed45d9af8dfc7365419fb1f63b34e8fb58"
+        },
+        {
+          "segment": "gcc-road:29669:2",
+          "road": "gcc-road:29669",
+          "name": "VASUKI STREET",
+          "distance": 14.593,
+          "source_id": "0220711123c4dd9d8a97a9328f4b63ed45d9af8dfc7365419fb1f63b34e8fb58"
+        },
+        {
+          "segment": "gcc-road:24760:1",
+          "road": "gcc-road:24760",
+          "name": "TAGOOR STREET",
+          "distance": 16.207,
+          "source_id": "260b6562091a8ab116135bd51461c5c471c036a68a5d6b88930128bf77c6f034"
+        }
+      ],
+      "expected": "gcc-road:27439",
+      "review_notes": "Saraswathi Pandurangan Street abbreviation St; longitudinal geometry follows the same road, crossing alternatives differ.",
+      "ground_truth_status": "VERIFIED_DOCUMENTARY",
+      "predicted": null,
+      "outcome": "MULTIPLE_CANDIDATES",
+      "baseline_predicted": null,
+      "baseline_outcome": "MULTIPLE_CANDIDATES",
+      "probable": "gcc-road:27439"
+    },
+    {
+      "zone": "VIII",
+      "osm_id": "way/219516136",
+      "osm_name": "Anna Nagar 6th Avenue",
+      "point": [
+        80.20314299598719,
+        13.092898749866546
+      ],
+      "osm_source_id": "706b20059f375bddad319e380d71a894804bf4257bac9e91c9960f1655695c12",
+      "candidates": [
+        {
+          "segment": "gcc-road:80631:1",
+          "road": "gcc-road:80631",
+          "name": "6th Avenue",
+          "distance": 1.25,
+          "source_id": "dc092a17ff99357e6cace33406adcf0a9b98062b6e2b1953597123bc1b32da86"
+        },
+        {
+          "segment": "gcc-road:73628:1",
+          "road": "gcc-road:73628",
+          "name": "Thangam Colony Pillaiyar Koil St",
+          "distance": 24.973,
+          "source_id": "84cf2654622a248937589d3c8972dcdd2545d79a2dedf79328c0383445a58da0"
+        },
+        {
+          "segment": "gcc-road:73624:1",
+          "road": "gcc-road:73624",
+          "name": "Thangam Colony 1st Street",
+          "distance": 37.756,
+          "source_id": "84cf2654622a248937589d3c8972dcdd2545d79a2dedf79328c0383445a58da0"
+        },
+        {
+          "segment": "gcc-road:80630:1",
+          "road": "gcc-road:80630",
+          "name": "Church Street",
+          "distance": 41.801,
+          "source_id": "dc092a17ff99357e6cace33406adcf0a9b98062b6e2b1953597123bc1b32da86"
+        },
+        {
+          "segment": "gcc-road:80445:1",
+          "road": "gcc-road:80445",
+          "name": "Thangam Colony Church Street",
+          "distance": 48.074,
+          "source_id": "dc092a17ff99357e6cace33406adcf0a9b98062b6e2b1953597123bc1b32da86"
+        }
+      ],
+      "expected": "gcc-road:80631",
+      "review_notes": "Anna Nagar 6th Avenue and official 6th Avenue align over the same longitudinal road in Anna Nagar.",
+      "ground_truth_status": "VERIFIED_DOCUMENTARY",
+      "predicted": "gcc-road:80631",
+      "outcome": "AUTHORITY_ONLY",
+      "baseline_predicted": "gcc-road:80631",
+      "baseline_outcome": "AUTHORITY_ONLY",
+      "probable": null
+    },
+    {
+      "zone": "IX",
+      "osm_id": "way/1080616297",
+      "osm_name": "Swami Sivananda Salai",
+      "point": [
+        80.28343784309398,
+        13.0679090278246
+      ],
+      "osm_source_id": "706b20059f375bddad319e380d71a894804bf4257bac9e91c9960f1655695c12",
+      "candidates": [
+        {
+          "segment": "gcc-road:9279:2",
+          "road": "gcc-road:9279",
+          "name": "Swami Sivananda Salai",
+          "distance": 0.039,
+          "source_id": "57e5ea00c559c013815c1844fe9e25a2a2a5d566986062b8261891629e662a9a"
+        },
+        {
+          "segment": "gcc-road:9279:1",
+          "road": "gcc-road:9279",
+          "name": "Swami Sivananda Salai",
+          "distance": 9.258,
+          "source_id": "57e5ea00c559c013815c1844fe9e25a2a2a5d566986062b8261891629e662a9a"
+        }
+      ],
+      "expected": "gcc-road:9279",
+      "review_notes": "Both parallel official segments belong to Swami Sivananda Salai; road identity verified, individual carriageway ambiguous.",
+      "ground_truth_status": "VERIFIED_DOCUMENTARY",
+      "predicted": "gcc-road:9279",
+      "outcome": "MULTIPLE_CANDIDATES",
+      "baseline_predicted": "gcc-road:9279",
+      "baseline_outcome": "MULTIPLE_CANDIDATES",
+      "probable": "gcc-road:9279"
+    },
+    {
+      "zone": "X",
+      "osm_id": "way/27454277",
+      "osm_name": "Periyar Street",
+      "point": [
+        80.20574260500862,
+        13.058115360866518
+      ],
+      "osm_source_id": "706b20059f375bddad319e380d71a894804bf4257bac9e91c9960f1655695c12",
+      "candidates": [
+        {
+          "segment": "gcc-road:13740:1",
+          "road": "gcc-road:13740",
+          "name": "Periyar Street Gandhi Nagar",
+          "distance": 1.335,
+          "source_id": "ca84e71992e761a1e1fb1aa2c026795da137806c4bf6161ae83a02d795875273"
+        },
+        {
+          "segment": "gcc-road:17803:1",
+          "road": "gcc-road:17803",
+          "name": "Maruthi Street Gandhi Nagar",
+          "distance": 42.52,
+          "source_id": "7ed866e47ce9091234852fbfe3461a42a7c52142777adc925837b19b950405ae"
+        }
+      ],
+      "expected": "gcc-road:13740",
+      "review_notes": "Periyar Street Gandhi Nagar aligns with named OSM Periyar Street.",
+      "ground_truth_status": "VERIFIED_DOCUMENTARY",
+      "predicted": "gcc-road:13740",
+      "outcome": "AUTHORITY_ONLY",
+      "baseline_predicted": "gcc-road:13740",
+      "baseline_outcome": "AUTHORITY_ONLY",
+      "probable": null
+    },
+    {
+      "zone": "XI",
+      "osm_id": "way/34141279",
+      "osm_name": "M.M.D.A. Colony 4th Block 2nd Street",
+      "point": [
+        80.17593285634568,
+        13.064180799529638
+      ],
+      "osm_source_id": "706b20059f375bddad319e380d71a894804bf4257bac9e91c9960f1655695c12",
+      "candidates": [
+        {
+          "segment": "gcc-road:37083:1",
+          "road": "gcc-road:37083",
+          "name": "TNHB COLONY 4TH BLOCK  2 STREET",
+          "distance": 0.89,
+          "source_id": "b422c8c6b13d51768becea662d3ce2cfa4bac09e09da03b3e16f1518c29ada76"
+        },
+        {
+          "segment": "gcc-road:95431:1",
+          "road": "gcc-road:95431",
+          "name": "MMDA Colony 4th Block 4th Street",
+          "distance": 4.34,
+          "source_id": "0d0ad7bffa535393df361f344ddf2126aeb507c6b66510a3fd4f85175181516a"
+        },
+        {
+          "segment": "gcc-road:95444:1",
+          "road": "gcc-road:95444",
+          "name": "MMDA Colony 4th Block 5th Street",
+          "distance": 20.136,
+          "source_id": "0d0ad7bffa535393df361f344ddf2126aeb507c6b66510a3fd4f85175181516a"
+        },
+        {
+          "segment": "gcc-road:95443:1",
+          "road": "gcc-road:95443",
+          "name": "MMDA Colony 4th Block 3rd Street",
+          "distance": 28.182,
+          "source_id": "0d0ad7bffa535393df361f344ddf2126aeb507c6b66510a3fd4f85175181516a"
+        },
+        {
+          "segment": "gcc-road:45769:3",
+          "road": "gcc-road:45769",
+          "name": "MMDA Colony 2nd Main Road",
+          "distance": 29.645,
+          "source_id": "eb223e2864eb22cc00c0f8b031c8450fa6c53dffada0e6d7a065f7e416518b92"
+        },
+        {
+          "segment": "gcc-road:95447:1",
+          "road": "gcc-road:95447",
+          "name": "MMDA Colony 4th Block 9th Street",
+          "distance": 30.299,
+          "source_id": "0d0ad7bffa535393df361f344ddf2126aeb507c6b66510a3fd4f85175181516a"
+        },
+        {
+          "segment": "gcc-road:95446:1",
+          "road": "gcc-road:95446",
+          "name": "MMDA Colony 4th Block 8th Street",
+          "distance": 38.948,
+          "source_id": "0d0ad7bffa535393df361f344ddf2126aeb507c6b66510a3fd4f85175181516a"
+        },
+        {
+          "segment": "gcc-road:95438:1",
+          "road": "gcc-road:95438",
+          "name": "MMDA Colony 4th Block 10th Street",
+          "distance": 42.582,
+          "source_id": "0d0ad7bffa535393df361f344ddf2126aeb507c6b66510a3fd4f85175181516a"
+        }
+      ],
+      "expected": null,
+      "review_notes": "Geometry follows official TNHB Colony 4th Block 2nd Street, but OSM M.M.D.A. Colony naming conflicts and alias lacks independent evidence.",
+      "ground_truth_status": "UNRESOLVED",
+      "predicted": null,
+      "outcome": "MULTIPLE_CANDIDATES",
+      "baseline_predicted": null,
+      "baseline_outcome": "MULTIPLE_CANDIDATES",
+      "probable": null
+    },
+    {
+      "zone": "XII",
+      "osm_id": "way/1058442782",
+      "osm_name": "Inner Ring Road (Southern Sector)",
+      "point": [
+        80.19559103482644,
+        12.987618234901802
+      ],
+      "osm_source_id": "706b20059f375bddad319e380d71a894804bf4257bac9e91c9960f1655695c12",
+      "candidates": [
+        {
+          "segment": "gcc-road:99490:1",
+          "road": "gcc-road:99490",
+          "name": "100 Feet Road(Inner Ring Road)",
+          "distance": 0.195,
+          "source_id": "ceb655c286ec7ca95c00541426947a6b3d5fe56c49712eb02f3664a6e3f5dbbb"
+        },
+        {
+          "segment": "gcc-road:34530:1",
+          "road": "gcc-road:34530",
+          "name": "THILLAIGANGA NAGAR 44TH STREET",
+          "distance": 10.332,
+          "source_id": "9bed16e0591d11364ab320c11388746747d4162d50ebaf7155894cdd4359b9b9"
+        },
+        {
+          "segment": "gcc-road:99490:4",
+          "road": "gcc-road:99490",
+          "name": "100 Feet Road(Inner Ring Road)",
+          "distance": 16.822,
+          "source_id": "ceb655c286ec7ca95c00541426947a6b3d5fe56c49712eb02f3664a6e3f5dbbb"
+        },
+        {
+          "segment": "gcc-road:25827:1",
+          "road": "gcc-road:25827",
+          "name": "THILLAIGANGA NAGAR 27TH STREET",
+          "distance": 24.082,
+          "source_id": "0220711123c4dd9d8a97a9328f4b63ed45d9af8dfc7365419fb1f63b34e8fb58"
+        },
+        {
+          "segment": "gcc-road:41369:1",
+          "road": "gcc-road:41369",
+          "name": "THILLAIGANGA NAGAR 28TH STREET",
+          "distance": 31.403,
+          "source_id": "b422c8c6b13d51768becea662d3ce2cfa4bac09e09da03b3e16f1518c29ada76"
+        },
+        {
+          "segment": "gcc-road:33273:1",
+          "road": "gcc-road:33273",
+          "name": "THILLAIGANGA NAGAR 6TH MAIN ROAD",
+          "distance": 34.891,
+          "source_id": "9bed16e0591d11364ab320c11388746747d4162d50ebaf7155894cdd4359b9b9"
+        },
+        {
+          "segment": "gcc-road:41116:1",
+          "road": "gcc-road:41116",
+          "name": "THILLAIGANGA NAGAR 45TH STREET",
+          "distance": 38.828,
+          "source_id": "b422c8c6b13d51768becea662d3ce2cfa4bac09e09da03b3e16f1518c29ada76"
+        }
+      ],
+      "expected": "gcc-road:99490",
+      "review_notes": "OSM Inner Ring Road and official 100 Feet Road (Inner Ring Road) have aligned carriageway geometries.",
+      "ground_truth_status": "VERIFIED_DOCUMENTARY",
+      "predicted": null,
+      "outcome": "MULTIPLE_CANDIDATES",
+      "baseline_predicted": null,
+      "baseline_outcome": "MULTIPLE_CANDIDATES",
+      "probable": null
+    },
+    {
+      "zone": "XIII",
+      "osm_id": "way/24339585",
+      "osm_name": "South Beach Avenue",
+      "point": [
+        80.27057393681854,
+        13.018900995672018
+      ],
+      "osm_source_id": "706b20059f375bddad319e380d71a894804bf4257bac9e91c9960f1655695c12",
+      "candidates": [
+        {
+          "segment": "gcc-road:75406:1",
+          "road": "gcc-road:75406",
+          "name": "M.R.C. Nagar Main Road",
+          "distance": 2.934,
+          "source_id": "fabb00ebb065c17fde09a8b11c18d417295d32b181995eecbed41b47d6f626ca"
+        },
+        {
+          "segment": "gcc-road:75408:1",
+          "road": "gcc-road:75408",
+          "name": "Vasantha Avenue",
+          "distance": 32.124,
+          "source_id": "fabb00ebb065c17fde09a8b11c18d417295d32b181995eecbed41b47d6f626ca"
+        },
+        {
+          "segment": "gcc-road:75404:1",
+          "road": "gcc-road:75404",
+          "name": "Kasthuri Avenue",
+          "distance": 43.259,
+          "source_id": "fabb00ebb065c17fde09a8b11c18d417295d32b181995eecbed41b47d6f626ca"
+        }
+      ],
+      "expected": null,
+      "review_notes": "South Beach Avenue and GCC M.R.C. Nagar Main Road overlap; source name discrepancy unresolved.",
+      "ground_truth_status": "UNRESOLVED",
+      "predicted": null,
+      "outcome": "REQUIRES_MANUAL_REVIEW",
+      "baseline_predicted": "gcc-road:75406",
+      "baseline_outcome": "AUTHORITY_ONLY",
+      "probable": null
+    },
+    {
+      "zone": "XIV",
+      "osm_id": "way/203726517",
+      "osm_name": "Senkazhani Amman Koil Street",
+      "point": [
+        80.20739286839856,
+        12.940059828112245
+      ],
+      "osm_source_id": "706b20059f375bddad319e380d71a894804bf4257bac9e91c9960f1655695c12",
+      "candidates": [
+        {
+          "segment": "gcc-road:100196:2",
+          "road": "gcc-road:100196",
+          "name": "Sengazhani Amman Koil Main Road",
+          "distance": 4.57,
+          "source_id": "260b6562091a8ab116135bd51461c5c471c036a68a5d6b88930128bf77c6f034"
+        },
+        {
+          "segment": "gcc-road:100194:1",
+          "road": "gcc-road:100194",
+          "name": "Sengalaniyamman Koil 4th Cross Street",
+          "distance": 13.087,
+          "source_id": "260b6562091a8ab116135bd51461c5c471c036a68a5d6b88930128bf77c6f034"
+        }
+      ],
+      "expected": "gcc-road:100196",
+      "review_notes": "Name transliteration and continuous east-west geometry agree; 4th Cross Street is perpendicular.",
+      "ground_truth_status": "VERIFIED_DOCUMENTARY",
+      "predicted": null,
+      "outcome": "MULTIPLE_CANDIDATES",
+      "baseline_predicted": null,
+      "baseline_outcome": "MULTIPLE_CANDIDATES",
+      "probable": "gcc-road:100196"
+    },
+    {
+      "zone": "XV",
+      "osm_id": "way/1148734791",
+      "osm_name": "Kalaingar Karunanidhi Salai",
+      "point": [
+        80.24317616505216,
+        12.898473121304654
+      ],
+      "osm_source_id": "706b20059f375bddad319e380d71a894804bf4257bac9e91c9960f1655695c12",
+      "candidates": [
+        {
+          "segment": "gcc-road:97848:1",
+          "road": "gcc-road:97848",
+          "name": "Kalaingar Karunanidhi Salai",
+          "distance": 1.759,
+          "source_id": "48145aa3b52a938db3bda10c01bd72d37396468e123162df3e86322f4fe00774"
+        },
+        {
+          "segment": "gcc-road:97848:2",
+          "road": "gcc-road:97848",
+          "name": "Kalaingar Karunanidhi Salai",
+          "distance": 7.868,
+          "source_id": "48145aa3b52a938db3bda10c01bd72d37396468e123162df3e86322f4fe00774"
+        },
+        {
+          "segment": "gcc-road:97849:1",
+          "road": "gcc-road:97849",
+          "name": "Mgr Nagar Kk Salai",
+          "distance": 8.302,
+          "source_id": "48145aa3b52a938db3bda10c01bd72d37396468e123162df3e86322f4fe00774"
+        },
+        {
+          "segment": "gcc-road:97852:1",
+          "road": "gcc-road:97852",
+          "name": "Mgr Nagar Kk Salai Main Road",
+          "distance": 19.573,
+          "source_id": "48145aa3b52a938db3bda10c01bd72d37396468e123162df3e86322f4fe00774"
+        }
+      ],
+      "expected": "gcc-road:97848",
+      "review_notes": "OSM Kalaingar Karunanidhi Salai road geometry and exact official name match; parallel main road is separately labeled.",
+      "ground_truth_status": "VERIFIED_DOCUMENTARY",
+      "predicted": null,
+      "outcome": "MULTIPLE_CANDIDATES",
+      "baseline_predicted": null,
+      "baseline_outcome": "MULTIPLE_CANDIDATES",
+      "probable": "gcc-road:97848"
+    }
+  ],
+  "metrics": {
+    "sample_size": 10,
+    "true_positive": 4,
+    "precision": 1.0,
+    "recall": 0.4,
+    "accuracy": 0.4
+  },
+  "baseline_metrics": {
+    "sample_size": 10,
+    "true_positive": 4,
+    "precision": 1.0,
+    "recall": 0.4,
+    "accuracy": 0.4
+  },
+  "manual_review_candidate_metrics": {
+    "sample_size": 10,
+    "true_positive": 8,
+    "precision": 1.0,
+    "recall": 0.8,
+    "accuracy": 0.8
+  },
+  "metrics_context": "Regression after name-disagreement safeguard and probable-candidate suggestions; selected controls reviewed before implementation, not an independent holdout."
+}

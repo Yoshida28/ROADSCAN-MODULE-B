@@ -1,0 +1,5 @@
+beautifulsoup4>=4.12,<5
+reportlab>=4,<5
+Flask>=3.1,<4
+osmium>=4.4,<5
+PyPDF2>=3,<4
