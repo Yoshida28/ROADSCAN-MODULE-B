@@ -158,6 +158,28 @@ class ModuleBTests(unittest.TestCase):
         self.db.transition(complaint['id'], 'SUBMITTED', 'External receipt', authorized=True)
         self.assertEqual(self.db.complaint(complaint['id'])['status'], 'SUBMITTED')
 
+    def test_repeat_inspection_preserves_evidence_and_reopens(self):
+        import json
+        complaint = self.db.generate_complaint(self.defect)
+        identity = complaint['id']
+        self.db.transition(identity, 'SUBMITTED', 'Synthetic receipt', authorized=True)
+        for status in ('ACKNOWLEDGED', 'UNDER_REVIEW', 'ACTION_TAKEN'):
+            self.db.transition(identity, status, 'Synthetic workflow event')
+        report, photo = self.root / 'inspection.json', self.root / 'inspection.txt'
+        inspection = {'inspector': 'Fixture operator', 'observed_at': '2026-01-03T10:00:00Z',
+                      'longitude': self.defect['longitude'], 'latitude': self.defect['latitude'], 'result': 'REPAIRED'}
+        report.write_text(json.dumps(inspection | {'longitude': 81}))
+        photo.write_text('Synthetic inspection evidence')
+        with self.assertRaises(ValueError):
+            self.db.inspect_complaint(identity, report, photo)
+        report.write_text(json.dumps(inspection))
+        result = self.db.inspect_complaint(identity, report, photo)
+        self.assertEqual(result['status'], 'RESOLVED')
+        event = json.loads(result['events'][-1]['note'])
+        self.assertTrue(self.db.has_document(event['evidence_source_id']))
+        report.write_text(json.dumps(inspection | {'result': 'NOT_REPAIRED', 'observed_at': '2026-01-04T10:00:00Z'}))
+        self.assertEqual(self.db.inspect_complaint(identity, report, photo)['status'], 'REOPENED')
+
     def test_conflicting_source_requires_review(self):
         other = self.root / 'other.txt'
         other.write_text('Contradictory synthetic evidence')

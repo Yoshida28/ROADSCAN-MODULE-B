@@ -86,7 +86,11 @@ def match_osm(db, segment_id, radius=35):
 
 
 def quality_issues(db):
+    import re
+    from collections import defaultdict
+
     issues = []
+    contractors = defaultdict(list)
     for row in db.search():
         p, kind = row['payload'], row['kind']
         codes = []
@@ -94,7 +98,7 @@ def quality_issues(db):
             codes.append('UNVERIFIED_ROAD_GEOMETRY')
         if kind == 'segment' and not db.verified('authority', p.get('maintenance_authority_id')):
             codes.append('MISSING_VERIFIED_AUTHORITY')
-        if kind == 'assignment' and not db.document(p.get('award_source_id')):
+        if kind == 'assignment' and not db.has_document(p.get('award_source_id')):
             codes.append('MISSING_AWARD_EVIDENCE')
         if kind == 'project' and not p.get('segment_ids'):
             codes.append('MISSING_ROAD_ASSOCIATION')
@@ -103,10 +107,18 @@ def quality_issues(db):
                               ('dlp_expiry_date', 'MISSING_DLP')]:
                 if not p.get(key):
                     codes.append(code)
+        if kind == 'contractor' and p.get('name'):
+            name = re.sub(r'[^\w]', '', p['name'].casefold())
+            contractors[name].append(row['id'])
         if row['status'] in {'CONFLICTED','EXPIRED'}:
             codes.append(row['status'])
         for code in codes:
             issues.append({'kind': kind, 'id': row['id'], 'code': code})
+    for identities in contractors.values():
+        if len(identities) > 1:
+            for identity in identities:
+                issues.append({'kind': 'contractor', 'id': identity, 'code': 'POTENTIAL_DUPLICATE_IDENTITY',
+                               'candidate_ids': [x for x in identities if x != identity]})
     return issues
 
 

@@ -312,4 +312,53 @@ def import_complete_streets_package2(db, source_directory):
             'approval_date': '2024-10-29', 'award_basis': 'Council ratified tender approval and authorization to issue LoA; issued LoA and signed agreement not available',
             'maintenance_status': 'UNKNOWN'}, source, 'VERIFIED'),
     ])
-    return {'verified_selection': project, 'maintenance_status': 'UNKNOWN'}
+    candidates = []
+    for road_id, name, ward in [('gcc-road:4185', 'Thiruvetriyur High Road', '039'),
+        ('gcc-road:039_NA_02', 'Arunachala Easwarar Koil Street', '039'),
+        ('gcc-road:4090', 'Arunachala Easwarar Koil Street', '039'),
+        ('gcc-road:8319', 'Arunachaleswar Koil Street', '040')]:
+        road = db.verified('road', road_id)
+        if not road or road['payload'].get('name') != name or str(road['payload'].get('ward')) != ward:
+            continue
+        candidates.append(('match', f'project:{project}:{road_id}', {'match_type': 'PROJECT_ROAD',
+            'project_id': project, 'road_id': road_id, 'criteria': {'reviewed_name_variant': True, 'ward_match': True},
+            'project_source_id': source, 'road_source_id': road['source_id'],
+            'reviewer_notes': 'Council title and wards corroborate candidate road identity; precise station/junction limits and executed contract remain unverified.'}, source, 'PENDING_REVIEW'))
+    db.put_many(candidates, preserve_reviewed_matches=True)
+    return {'verified_selection': project, 'maintenance_status': 'UNKNOWN', 'road_candidates': len(candidates)}
+
+
+def import_bypass_major_award(db, source_directory):
+    """Corroborate the existing major-maintenance record with NHAI award and progress reports."""
+    root = Path(source_directory)
+    award = _pdf_source(db, root, 'nhai-bypass-major-award-2024.pdf', 'National Highways Authority of India',
+        'https://nhai.gov.in/nhai/sites/default/files/mix_file/Project_Award_FY_2023-24_01-03-2024.pdf',
+        [16], ['Chennai Bypass', '32.600', 'Babuji Civil Construction', '57.72', '23/01/2024'], '2024-03-01')
+    progress = _pdf_source(db, root, 'nhai-bypass-major-progress-2025.pdf', 'National Highways Authority of India',
+        'https://nhai.gov.in/nhai/sites/default/files/mix_file/Under_construction_oct2025.pdf',
+        [133], ['Chennai Bypass', 'Babuji Civil Construction', '23/01/2024', '03/05/2024'], '2025-10-01')
+    project = 'nhai:chennai-bypass-major-maintenance'
+    parent = db.verified('project', 'nhai:chennai-bypass-tot-2026')
+    if not parent:
+        raise ValueError('Reviewed Chennai Bypass geometry must be imported first')
+    updates = {'project': {'segment_ids': parent['payload']['segment_ids'], 'geometry': parent['payload']['geometry'],
+                          'scope_source_ids': [award, progress, parent['source_id']],
+                          'geometry_coverage': 'Source-reviewed GCC carriageway segments within the same 0–32.6 km corridor'},
+               'contract': {'loa_date': '2024-01-23', 'actual_start_date': '2024-05-03', 'accepted_value_inr': 577200000,
+                            'mode_as_published': 'Item Rate', 'supporting_source_ids': [award, progress],
+                            'maintenance_status': 'DOCUMENTED_MAJOR_MAINTENANCE_DEFECT_CLAUSES_UNKNOWN'},
+               'award': {'role': 'AWARDED', 'award_date': '2024-01-23', 'accepted_value_inr': 577200000,
+                         'award_source_id': award, 'award_source_page': 16, 'supporting_source_ids': [progress]},
+               'obligation': {'start': '2024-05-03', 'start_source_id': progress, 'start_source_page': 133,
+                              'verification_scope': 'Official NHAI reports establish project award and start date; no signed defect-specific clauses or confirmed operative end date',
+                              'supporting_source_ids': [award, progress]}}
+    records = []
+    for kind, fields in updates.items():
+        identity = project+':major' if kind == 'obligation' else project
+        prior = db.verified(kind, identity)
+        if not prior:
+            raise ValueError(f'Missing existing verified {kind} {identity}')
+        records.append((kind, identity, prior['payload'] | fields, prior['source_id'], 'VERIFIED'))
+    db.put_many(records)
+    return {'verified_award': project, 'loa_date': '2024-01-23', 'start_date': '2024-05-03',
+            'defect_specific_obligation': 'UNKNOWN'}

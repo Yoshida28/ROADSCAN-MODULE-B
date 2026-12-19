@@ -1,0 +1,312 @@
+{
+  "coverage": {
+    "verified_road_segments": 56515,
+    "verified_authority_segments": 53838,
+    "osm_search_outcomes": {
+      "MULTIPLE_CANDIDATES": 24812,
+      "SINGLE_CANDIDATE": 26513,
+      "UNMATCHED": 5190
+    },
+    "document_count": 87,
+    "award_roles": {
+      "AWARDED": 79,
+      "EXECUTING": 52,
+      "SELECTED": 1
+    },
+    "verified_assignments": 5,
+    "verified_obligations": 12
+  },
+  "records": [
+    {
+      "kind": "assignment",
+      "status": "VERIFIED",
+      "count": 5
+    },
+    {
+      "kind": "authority",
+      "status": "VERIFIED",
+      "count": 4
+    },
+    {
+      "kind": "award",
+      "status": "VERIFIED",
+      "count": 132
+    },
+    {
+      "kind": "boundary",
+      "status": "VERIFIED",
+      "count": 216
+    },
+    {
+      "kind": "contract",
+      "status": "VERIFIED",
+      "count": 131
+    },
+    {
+      "kind": "contractor",
+      "status": "VERIFIED",
+      "count": 82
+    },
+    {
+      "kind": "match",
+      "status": "EXPIRED",
+      "count": 1749
+    },
+    {
+      "kind": "match",
+      "status": "PENDING_REVIEW",
+      "count": 151705
+    },
+    {
+      "kind": "obligation",
+      "status": "VERIFIED",
+      "count": 12
+    },
+    {
+      "kind": "osm",
+      "status": "CONFLICTED",
+      "count": 2
+    },
+    {
+      "kind": "osm",
+      "status": "EXTRACTED",
+      "count": 87839
+    },
+    {
+      "kind": "project",
+      "status": "CONFLICTED",
+      "count": 2
+    },
+    {
+      "kind": "project",
+      "status": "EXTRACTED",
+      "count": 905
+    },
+    {
+      "kind": "project",
+      "status": "VERIFIED",
+      "count": 77
+    },
+    {
+      "kind": "road",
+      "status": "EXTRACTED",
+      "count": 307
+    },
+    {
+      "kind": "road",
+      "status": "VERIFIED",
+      "count": 37054
+    },
+    {
+      "kind": "segment",
+      "status": "VERIFIED",
+      "count": 56515
+    },
+    {
+      "kind": "tender",
+      "status": "VERIFIED",
+      "count": 65
+    }
+  ],
+  "documentary_controls": {
+    "contractor_identity": {
+      "metrics": {
+        "sample_size": 4,
+        "true_positive": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "accuracy": 1.0
+      },
+      "results": [
+        {
+          "award_id": "nhai:chennai-bypass-tot-2026",
+          "expected": "Raajmarg 1 Projects Private Limited",
+          "source_url": "https://egazette.gov.in/WriteReadData/2026/271358.pdf",
+          "review_notes": "Ministry gazette identifies concessionaire in the entered agreement.",
+          "predicted": "Raajmarg 1 Projects Private Limited"
+        },
+        {
+          "award_id": "nhai:chennai-bypass-major-maintenance",
+          "expected": "Babuji Civil Construction",
+          "source_url": "https://nhai.gov.in/nhai/sites/default/files/mix_file/Project_Award_FY_2023-24_01-03-2024.pdf#page=16",
+          "review_notes": "NHAI award table names contractor and LoA date.",
+          "predicted": "Babuji Civil Construction"
+        },
+        {
+          "award_id": "gcc:race-course-mega-street-250-2024",
+          "expected": "T.M. Subramaniyan & Co",
+          "source_url": "https://chennaicorporation.gov.in/council/resolution/Council%20Resolution%2030.07.2024.pdf#page=184",
+          "review_notes": "Council ratification identifies the named tenderer and LoA.",
+          "predicted": "T.M. Subramaniyan & Co"
+        },
+        {
+          "award_id": "gcc:complete-streets-pkg2-442-2024",
+          "expected": "Mars Construction",
+          "source_url": "https://chennaicorporation.gov.in/council/resolution/Council%20Resolution%2029.10.2024.pdf#page=154",
+          "review_notes": "Council ratifies selection and authorization to issue LoA; this is not an executed agreement.",
+          "predicted": "Mars Construction"
+        }
+      ]
+    },
+    "project_road_association": {
+      "metrics": {
+        "sample_size": 5,
+        "true_positive": 5,
+        "precision": 1.0,
+        "recall": 1.0,
+        "accuracy": 1.0
+      },
+      "results": [
+        {
+          "project_id": "nhai:chennai-bypass-tot-2026",
+          "segment_id": "gcc-road:94679:2",
+          "expected": "gcc-road:94679:2",
+          "source_url": "https://egazette.gov.in/WriteReadData/2026/271358.pdf",
+          "review_notes": "Previously reviewed GCC mainline geometry and OSM named-way correspondence inside the gazetted corridor.",
+          "predicted": "gcc-road:94679:2"
+        },
+        {
+          "project_id": "nhai:chennai-bypass-tot-2026",
+          "segment_id": "gcc-road:99768:4",
+          "expected": "gcc-road:99768:4",
+          "source_url": "https://egazette.gov.in/WriteReadData/2026/271358.pdf",
+          "review_notes": "Previously reviewed GCC mainline geometry and OSM named-way correspondence inside the gazetted corridor.",
+          "predicted": "gcc-road:99768:4"
+        },
+        {
+          "project_id": "nhai:chennai-bypass-tot-2026",
+          "segment_id": "gcc-road:99768:6",
+          "expected": "gcc-road:99768:6",
+          "source_url": "https://egazette.gov.in/WriteReadData/2026/271358.pdf",
+          "review_notes": "Previously reviewed GCC mainline geometry and OSM named-way correspondence inside the gazetted corridor.",
+          "predicted": "gcc-road:99768:6"
+        },
+        {
+          "project_id": "nhai:chennai-bypass-tot-2026",
+          "segment_id": "gcc-road:99768:12",
+          "expected": "gcc-road:99768:12",
+          "source_url": "https://egazette.gov.in/WriteReadData/2026/271358.pdf",
+          "review_notes": "Previously reviewed GCC mainline geometry and OSM named-way correspondence inside the gazetted corridor.",
+          "predicted": "gcc-road:99768:12"
+        },
+        {
+          "project_id": "gcc:race-course-mega-street-250-2024",
+          "segment_id": "gcc-road:91084:1",
+          "expected": "gcc-road:91084:1",
+          "source_url": "https://chennaicorporation.gov.in/council/resolution/Council%20Resolution%2030.07.2024.pdf#page=184",
+          "review_notes": "Previously reviewed official road endpoints corresponding to the council-defined junctions.",
+          "predicted": "gcc-road:91084:1"
+        }
+      ]
+    },
+    "contractor_attribution": {
+      "metrics": {
+        "sample_size": 5,
+        "true_positive": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "accuracy": 1.0
+      },
+      "results": [
+        {
+          "defect": {
+            "issue_id": "documentary-control:gcc-road:94679:2",
+            "video_id": "documentary-control",
+            "defect_category": "pothole",
+            "detection_timestamp": "2026-12-18T10:00:00+05:30",
+            "detection_confidence": 1,
+            "latitude": 13.08674408551708,
+            "longitude": 80.1614832682356,
+            "gps_accuracy": 3
+          },
+          "expected": "nhai:raajmarg-1-projects",
+          "source_url": "https://www.raajmarginfratrust.in/documents/investor-center/3.%20Final%20Offer%20Document.pdf#page=202",
+          "review_notes": "Routine maintenance handover and repair responsibilities documented; synthetic coordinate on reviewed mainline, no actual defect asserted.",
+          "predicted": "nhai:raajmarg-1-projects"
+        },
+        {
+          "defect": {
+            "issue_id": "documentary-control:gcc-road:99768:4",
+            "video_id": "documentary-control",
+            "defect_category": "pothole",
+            "detection_timestamp": "2026-12-18T10:00:00+05:30",
+            "detection_confidence": 1,
+            "latitude": 13.08558979747326,
+            "longitude": 80.16146902198074,
+            "gps_accuracy": 3
+          },
+          "expected": "nhai:raajmarg-1-projects",
+          "source_url": "https://www.raajmarginfratrust.in/documents/investor-center/3.%20Final%20Offer%20Document.pdf#page=202",
+          "review_notes": "Routine maintenance handover and repair responsibilities documented; synthetic coordinate on reviewed mainline, no actual defect asserted.",
+          "predicted": "nhai:raajmarg-1-projects"
+        },
+        {
+          "defect": {
+            "issue_id": "documentary-control:gcc-road:99768:6",
+            "video_id": "documentary-control",
+            "defect_category": "pothole",
+            "detection_timestamp": "2026-12-18T10:00:00+05:30",
+            "detection_confidence": 1,
+            "latitude": 13.094118778285075,
+            "longitude": 80.16154335320961,
+            "gps_accuracy": 3
+          },
+          "expected": "nhai:raajmarg-1-projects",
+          "source_url": "https://www.raajmarginfratrust.in/documents/investor-center/3.%20Final%20Offer%20Document.pdf#page=202",
+          "review_notes": "Routine maintenance handover and repair responsibilities documented; synthetic coordinate on reviewed mainline, no actual defect asserted.",
+          "predicted": "nhai:raajmarg-1-projects"
+        },
+        {
+          "defect": {
+            "issue_id": "documentary-control:gcc-road:99768:12",
+            "video_id": "documentary-control",
+            "defect_category": "pothole",
+            "detection_timestamp": "2026-12-18T10:00:00+05:30",
+            "detection_confidence": 1,
+            "latitude": 13.095499725631294,
+            "longitude": 80.16184552939112,
+            "gps_accuracy": 3
+          },
+          "expected": "nhai:raajmarg-1-projects",
+          "source_url": "https://www.raajmarginfratrust.in/documents/investor-center/3.%20Final%20Offer%20Document.pdf#page=202",
+          "review_notes": "Routine maintenance handover and repair responsibilities documented; synthetic coordinate on reviewed mainline, no actual defect asserted.",
+          "predicted": "nhai:raajmarg-1-projects"
+        },
+        {
+          "defect": {
+            "issue_id": "documentary-control:gcc-road:91084:1",
+            "video_id": "documentary-control",
+            "defect_category": "pothole",
+            "detection_timestamp": "2026-12-18T10:00:00+05:30",
+            "detection_confidence": 1,
+            "latitude": 13.007319728736588,
+            "longitude": 80.21279957146433,
+            "gps_accuracy": 3
+          },
+          "expected": null,
+          "source_url": "https://chennaicorporation.gov.in/council/resolution/Council%20Resolution%2030.07.2024.pdf#page=184",
+          "review_notes": "Council documents award and road scope; applicable DLP/maintenance terms remain unknown, so verified attribution must be withheld.",
+          "predicted": null
+        }
+      ]
+    },
+    "road_matching": {
+      "metrics": {
+        "sample_size": 10,
+        "true_positive": 4,
+        "precision": 1.0,
+        "recall": 0.4,
+        "accuracy": 0.4
+      },
+      "controls_reviewed": 10,
+      "unresolved_source_discrepancies": 5,
+      "context": "Regression after name-disagreement safeguard and probable-candidate suggestions; selected controls reviewed before implementation, not an independent holdout."
+    }
+  },
+  "pilot_readiness": "PENDING_INDEPENDENT_FIELD_AND_CONTRACT_VALIDATION",
+  "limitations": [
+    "Documentary controls use reviewed sources and synthetic GPS observations on stored geometry; they are not field inspections.",
+    "Independent field road matching, contract scope, completion and maintenance clause validation remain required.",
+    "Actual authorized grievance submission and follow-up repair inspection require an operator."
+  ]
+}

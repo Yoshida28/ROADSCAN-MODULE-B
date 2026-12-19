@@ -72,6 +72,10 @@ python -m roadscan quality
 python -m roadscan serve
 ```
 
+### Interactive Chennai road map
+
+After importing the local registry, run `python -m roadscan serve` and open [http://127.0.0.1:8765](http://127.0.0.1:8765). The map uses the actual stored road geometry and a dependency-free Canvas renderer. Search by road name, ID, ward or zone, pan and zoom, and click a segment to inspect its linked projects, tenders, awards, contractors, contracts, obligations, cross-references and original source documents. Verified authority, unverified authority, and selection are visually distinguished. Candidate links retain their review status. The map works offline and needs no map tile service. Switch to the on-demand OSM reference layer to inspect additional mapped ways, their tags and official-road cross-reference candidates.
+
 The API listens only on `127.0.0.1:8765`. Submit Module A assessments to `POST http://127.0.0.1:8765/api/assessments`, or pass a saved JSON document to `python -m roadscan assess assessment.json`. An assessment should include an issue ID, defect category, timestamp, latitude/longitude, and GPS accuracy. Original and annotated evidence paths, video reference, and vehicle direction can be supplied when available.
 
 Other useful commands:
@@ -113,3 +117,13 @@ python -m unittest discover -s tests -v
 ```
 
 Most tests use temporary databases and synthetic data. The PBF ingestion test runs only when `osmium` is installed; all declared dependencies are listed in `requirements.txt`.
+
+## Pilot acceptance and repeat inspection
+
+Run `python -m roadscan pilot-report` for live coverage, verified record counts, and the documentary contract controls in `data/validation/contract-controls.json`. The road controls use a separate manually reviewed source sample in `data/validation/road-controls.json`. The contract controls compare named parties, reviewed project-to-segment links and attribution responses for synthetic GPS observations. They are regression checks against documentary evidence, with field and independent holdout validation outstanding.
+
+After an externally acknowledged complaint reaches `ACTION_TAKEN`, an operator can record a repeat inspection using `python -m roadscan inspect-complaint COMPLAINT_ID inspection.json evidence.jpg`. The JSON must contain `inspector`, `observed_at` (timezone included), `latitude`, `longitude`, and `result` (`REPAIRED` or `NOT_REPAIRED`). The original report and evidence are preserved with source hashes and referenced from the complaint event. To reopen an unresolved defect after resolution, use a new inspection with `NOT_REPAIRED`.
+
+Open a consistent backup as the registry using `python -m roadscan --db backup.sqlite3 serve`. A backup includes documents, history, assessments, and complaint events.
+
+The NHAI award and implementation reports dated March 2024 and October 2025 corroborate the Chennai Bypass major maintenance contractor, LoA date, approved amount and appointed date. They do not disclose the full signed defect-specific obligations or operative end date. The map shows this project separately from the concessionaire's routine maintenance.

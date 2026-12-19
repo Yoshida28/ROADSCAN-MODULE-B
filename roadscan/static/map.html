@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ROADSCAN | Chennai road explorer</title>
+<link rel="stylesheet" href="/static/map.css">
+<script src="/static/map.js" defer></script>
+</head>
+<body>
+<header><div><span class="brand">ROADSCAN</span><span class="muted"> / Module B</span><h1>Chennai road explorer</h1></div><div id="coverage" role="status">Loading road inventory…</div></header>
+<main>
+<section class="map-panel" aria-label="Interactive Chennai roads">
+<div class="toolbar"><label for="search">Find a road</label><input id="search" placeholder="Name, road ID, ward or zone" autocomplete="off"><label for="layer" class="layer-label">Layer</label><select id="layer" aria-label="Map layer"><option value="segments">Official roads</option><option value="osm">OSM reference</option></select><button id="reset">City overview</button></div>
+<div id="results" class="results" hidden></div>
+<div class="map-space"><canvas id="map" aria-label="Chennai road geometry. Search for a road to select using the keyboard."></canvas><div class="zoom"><button id="in" aria-label="Zoom in">+</button><button id="out" aria-label="Zoom out">−</button></div><div class="legend"><span><i class="gcc"></i>GCC verified</span><span><i class="other"></i>Other authority</span><span><i class="unknown"></i>Unverified authority</span><span><i class="selected"></i>Selected</span></div><div id="scale"></div></div>
+</section>
+<aside aria-label="Road records"><div class="aside-title"><span class="eyebrow">ROAD INTELLIGENCE</span><h2 id="road-title">Select a road</h2><p id="hint">Click a road on the map or search by name. Zoom in for precise segment selection.</p></div><div id="details" aria-live="polite"></div></aside>
+</main>
+<footer>Official GCC road geometry · Evidence and review status from the local registry · Geographic coordinates WGS84 · OSM data © OpenStreetMap contributors (ODbL)</footer>
+</body></html>

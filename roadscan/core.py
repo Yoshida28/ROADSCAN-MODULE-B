@@ -498,6 +498,30 @@ class Registry:
                               (identity, status, now(), note))
         return self.complaint(identity)
 
+    def inspect_complaint(self, identity, inspection_file, evidence_file):
+        """Record a repeat inspection and preserve both its report and original evidence."""
+        inspection_file = Path(inspection_file)
+        inspection = json.loads(inspection_file.read_text())
+        current = self.complaint(identity)
+        if not isinstance(inspection.get('inspector'), str) or not inspection['inspector'].strip() or inspection.get('result') not in {'REPAIRED', 'NOT_REPAIRED'}:
+            raise ValueError('Inspection requires inspector and REPAIRED or NOT_REPAIRED result')
+        observed = datetime.fromisoformat(inspection['observed_at'].replace('Z', '+00:00'))
+        initial = datetime.fromisoformat(current['defect']['detection_timestamp'].replace('Z', '+00:00'))
+        if observed.tzinfo is None or observed <= initial or observed > datetime.now(timezone.utc):
+            raise ValueError('Inspection must have a valid later, nonfuture timestamp')
+        point = coordinate((inspection['longitude'], inspection['latitude']))
+        defect = current['defect']
+        if distance(point, [[defect['longitude'], defect['latitude']], [defect['longitude'], defect['latitude']]]) > 25:
+            raise ValueError('Inspection location is more than 25 metres from the defect')
+        status = 'RESOLVED' if inspection['result'] == 'REPAIRED' else 'REOPENED'
+        if status not in TRANSITIONS[current['status']]:
+            raise ValueError('Inspection does not match the current complaint workflow state')
+        # Preserve the operator's evidence without assuming that photo content proves repair.
+        report_id = self.add_document(inspection_file, 'Field inspection operator', f'urn:roadscan:inspection:{identity}')
+        evidence_id = self.add_document(evidence_file, 'Field inspection operator', f'urn:roadscan:inspection-evidence:{identity}')
+        return self.transition(identity, status, canonical({'inspection': inspection, 'report_source_id': report_id,
+                               'evidence_source_id': evidence_id}))
+
     def coverage(self):
         return [dict(row) for row in self.conn.execute(
             'SELECT kind,status,count(*) AS count FROM records GROUP BY kind,status ORDER BY kind,status')]

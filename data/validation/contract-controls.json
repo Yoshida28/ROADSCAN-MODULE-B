@@ -1,0 +1,142 @@
+{
+  "contractor_identity": [
+    {
+      "award_id": "nhai:chennai-bypass-tot-2026",
+      "expected": "Raajmarg 1 Projects Private Limited",
+      "source_url": "https://egazette.gov.in/WriteReadData/2026/271358.pdf",
+      "review_notes": "Ministry gazette identifies concessionaire in the entered agreement."
+    },
+    {
+      "award_id": "nhai:chennai-bypass-major-maintenance",
+      "expected": "Babuji Civil Construction",
+      "source_url": "https://nhai.gov.in/nhai/sites/default/files/mix_file/Project_Award_FY_2023-24_01-03-2024.pdf#page=16",
+      "review_notes": "NHAI award table names contractor and LoA date."
+    },
+    {
+      "award_id": "gcc:race-course-mega-street-250-2024",
+      "expected": "T.M. Subramaniyan & Co",
+      "source_url": "https://chennaicorporation.gov.in/council/resolution/Council%20Resolution%2030.07.2024.pdf#page=184",
+      "review_notes": "Council ratification identifies the named tenderer and LoA."
+    },
+    {
+      "award_id": "gcc:complete-streets-pkg2-442-2024",
+      "expected": "Mars Construction",
+      "source_url": "https://chennaicorporation.gov.in/council/resolution/Council%20Resolution%2029.10.2024.pdf#page=154",
+      "review_notes": "Council ratifies selection and authorization to issue LoA; this is not an executed agreement."
+    }
+  ],
+  "project_road_association": [
+    {
+      "project_id": "nhai:chennai-bypass-tot-2026",
+      "segment_id": "gcc-road:94679:2",
+      "expected": "gcc-road:94679:2",
+      "source_url": "https://egazette.gov.in/WriteReadData/2026/271358.pdf",
+      "review_notes": "Previously reviewed GCC mainline geometry and OSM named-way correspondence inside the gazetted corridor."
+    },
+    {
+      "project_id": "nhai:chennai-bypass-tot-2026",
+      "segment_id": "gcc-road:99768:4",
+      "expected": "gcc-road:99768:4",
+      "source_url": "https://egazette.gov.in/WriteReadData/2026/271358.pdf",
+      "review_notes": "Previously reviewed GCC mainline geometry and OSM named-way correspondence inside the gazetted corridor."
+    },
+    {
+      "project_id": "nhai:chennai-bypass-tot-2026",
+      "segment_id": "gcc-road:99768:6",
+      "expected": "gcc-road:99768:6",
+      "source_url": "https://egazette.gov.in/WriteReadData/2026/271358.pdf",
+      "review_notes": "Previously reviewed GCC mainline geometry and OSM named-way correspondence inside the gazetted corridor."
+    },
+    {
+      "project_id": "nhai:chennai-bypass-tot-2026",
+      "segment_id": "gcc-road:99768:12",
+      "expected": "gcc-road:99768:12",
+      "source_url": "https://egazette.gov.in/WriteReadData/2026/271358.pdf",
+      "review_notes": "Previously reviewed GCC mainline geometry and OSM named-way correspondence inside the gazetted corridor."
+    },
+    {
+      "project_id": "gcc:race-course-mega-street-250-2024",
+      "segment_id": "gcc-road:91084:1",
+      "expected": "gcc-road:91084:1",
+      "source_url": "https://chennaicorporation.gov.in/council/resolution/Council%20Resolution%2030.07.2024.pdf#page=184",
+      "review_notes": "Previously reviewed official road endpoints corresponding to the council-defined junctions."
+    }
+  ],
+  "contractor_attribution": [
+    {
+      "defect": {
+        "issue_id": "documentary-control:gcc-road:94679:2",
+        "video_id": "documentary-control",
+        "defect_category": "pothole",
+        "detection_timestamp": "2026-12-18T10:00:00+05:30",
+        "detection_confidence": 1,
+        "latitude": 13.08674408551708,
+        "longitude": 80.1614832682356,
+        "gps_accuracy": 3
+      },
+      "expected": "nhai:raajmarg-1-projects",
+      "source_url": "https://www.raajmarginfratrust.in/documents/investor-center/3.%20Final%20Offer%20Document.pdf#page=202",
+      "review_notes": "Routine maintenance handover and repair responsibilities documented; synthetic coordinate on reviewed mainline, no actual defect asserted."
+    },
+    {
+      "defect": {
+        "issue_id": "documentary-control:gcc-road:99768:4",
+        "video_id": "documentary-control",
+        "defect_category": "pothole",
+        "detection_timestamp": "2026-12-18T10:00:00+05:30",
+        "detection_confidence": 1,
+        "latitude": 13.08558979747326,
+        "longitude": 80.16146902198074,
+        "gps_accuracy": 3
+      },
+      "expected": "nhai:raajmarg-1-projects",
+      "source_url": "https://www.raajmarginfratrust.in/documents/investor-center/3.%20Final%20Offer%20Document.pdf#page=202",
+      "review_notes": "Routine maintenance handover and repair responsibilities documented; synthetic coordinate on reviewed mainline, no actual defect asserted."
+    },
+    {
+      "defect": {
+        "issue_id": "documentary-control:gcc-road:99768:6",
+        "video_id": "documentary-control",
+        "defect_category": "pothole",
+        "detection_timestamp": "2026-12-18T10:00:00+05:30",
+        "detection_confidence": 1,
+        "latitude": 13.094118778285075,
+        "longitude": 80.16154335320961,
+        "gps_accuracy": 3
+      },
+      "expected": "nhai:raajmarg-1-projects",
+      "source_url": "https://www.raajmarginfratrust.in/documents/investor-center/3.%20Final%20Offer%20Document.pdf#page=202",
+      "review_notes": "Routine maintenance handover and repair responsibilities documented; synthetic coordinate on reviewed mainline, no actual defect asserted."
+    },
+    {
+      "defect": {
+        "issue_id": "documentary-control:gcc-road:99768:12",
+        "video_id": "documentary-control",
+        "defect_category": "pothole",
+        "detection_timestamp": "2026-12-18T10:00:00+05:30",
+        "detection_confidence": 1,
+        "latitude": 13.095499725631294,
+        "longitude": 80.16184552939112,
+        "gps_accuracy": 3
+      },
+      "expected": "nhai:raajmarg-1-projects",
+      "source_url": "https://www.raajmarginfratrust.in/documents/investor-center/3.%20Final%20Offer%20Document.pdf#page=202",
+      "review_notes": "Routine maintenance handover and repair responsibilities documented; synthetic coordinate on reviewed mainline, no actual defect asserted."
+    },
+    {
+      "defect": {
+        "issue_id": "documentary-control:gcc-road:91084:1",
+        "video_id": "documentary-control",
+        "defect_category": "pothole",
+        "detection_timestamp": "2026-12-18T10:00:00+05:30",
+        "detection_confidence": 1,
+        "latitude": 13.007319728736588,
+        "longitude": 80.21279957146433,
+        "gps_accuracy": 3
+      },
+      "expected": null,
+      "source_url": "https://chennaicorporation.gov.in/council/resolution/Council%20Resolution%2030.07.2024.pdf#page=184",
+      "review_notes": "Council documents award and road scope; applicable DLP/maintenance terms remain unknown, so verified attribution must be withheld."
+    }
+  ]
+}

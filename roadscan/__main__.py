@@ -70,11 +70,18 @@ def main():
     sub.add_argument('status')
     sub.add_argument('--note', required=True)
     sub.add_argument('--authorized', action='store_true')
+    sub = commands.add_parser('inspect-complaint')
+    sub.add_argument('id')
+    sub.add_argument('inspection')
+    sub.add_argument('evidence')
     sub = commands.add_parser('backup')
     sub.add_argument('destination')
     sub = commands.add_parser('serve')
     sub.add_argument('--port', type=int, default=8765)
     commands.add_parser('coverage')
+    sub = commands.add_parser('pilot-report')
+    sub.add_argument('--controls', default='data/validation/contract-controls.json')
+    sub.add_argument('--road-controls', default='data/validation/road-controls.json')
     commands.add_parser('match-road-names')
     sub = commands.add_parser('import-gcc-gis')
     sub.add_argument('directory')
@@ -147,11 +154,13 @@ def main():
             from .awards import import_council_pdf
             result = import_council_pdf(db, args.file, args.url)
         elif op == 'import-pilot-contract-evidence':
-            from .pilot_evidence import import_raajmarg, import_race_course, import_nhai_reports, import_tnrdc_report, import_complete_streets_package2
+            from .pilot_evidence import import_raajmarg, import_race_course, import_nhai_reports, import_tnrdc_report, import_complete_streets_package2, import_bypass_major_award
             result = {'raajmarg':import_raajmarg(db,args.directory),'race_course':import_race_course(db,args.directory),
                       'nhai_reports':import_nhai_reports(db,args.directory),'tnrdc':import_tnrdc_report(db,args.directory)}
             if (Path(args.directory) / 'gcc-council-resolution-2024-10-29.pdf').is_file():
                 result['complete_streets_package2'] = import_complete_streets_package2(db, args.directory)
+            if all((Path(args.directory) / name).is_file() for name in ('nhai-bypass-major-award-2024.pdf', 'nhai-bypass-major-progress-2025.pdf')):
+                result['bypass_major_award'] = import_bypass_major_award(db, args.directory)
         elif op == 'verify-gcc-jurisdiction':
             from .gcc import verify_municipal_jurisdiction
             result = verify_municipal_jurisdiction(db,args.file,args.url)
@@ -183,10 +192,16 @@ def main():
             result = db.review_assessment(args.id,args.segment_id,args.source,args.note)
         elif op == 'complaint':
             result = db.complaint(args.id)
+        elif op == 'inspect-complaint':
+            result = db.inspect_complaint(args.id, args.inspection, args.evidence)
         elif op == 'transition':
             result = db.transition(args.id, args.status, args.note, args.authorized)
         elif op == 'evaluate':
             result = evaluate(load(args.file))
+        elif op == 'pilot-report':
+            from .pilot_report import pilot_report
+            result = pilot_report(db, load(args.controls) if Path(args.controls).is_file() else None,
+                                  load(args.road_controls) if Path(args.road_controls).is_file() else None)
         elif op == 'coverage':
             result = db.coverage()
         elif op == 'quality':
