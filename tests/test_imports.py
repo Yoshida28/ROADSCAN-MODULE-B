@@ -83,6 +83,12 @@ class ImportsTests(unittest.TestCase):
         self.assertEqual(self.db.get('contract', 'gcc:order')['payload']['work_order_number'], 'order')
         self.assertEqual(self.db.search('assignment'), [])
         self.assertEqual(self.db.get('award', 'gcc:order')['payload']['role'], 'EXECUTING')
+        contract=self.db.get('contract','gcc:order')['payload']
+        self.assertEqual(contract['actual_start_date'],'2017-01-01')
+        self.assertEqual(contract['actual_completion_date'],'2017-04-01')
+        self.assertEqual(contract['work_period_days_as_published'],90)
+        self.assertEqual(contract['maintenance_status'],'UNKNOWN')
+        self.assertNotIn('dlp_expiry_date',contract)
 
     def test_name_only_match_never_verifies_geometry(self):
         self.db.put('road', 'r', {'name': 'Example Road'})

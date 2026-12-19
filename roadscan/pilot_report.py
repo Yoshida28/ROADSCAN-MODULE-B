@@ -17,6 +17,16 @@ def pilot_report(db, controls=None, road_controls=None):
               'award_roles': dict(Counter(r['payload'].get('role', 'UNKNOWN') for r in db.search('award') if r['status']=='VERIFIED')),
               'verified_assignments': sum(r['status']=='VERIFIED' for r in assignments),
               'verified_obligations': sum(r['status']=='VERIFIED' for r in obligations)}
+    coverage_query = db.conn.execute("""WITH award_projects AS (
+        SELECT json_extract(payload,'$.project_id') AS project_id FROM records WHERE kind='award' AND status='VERIFIED'
+        UNION SELECT value FROM records,json_each(json_extract(payload,'$.project_ids')) WHERE kind='award' AND status='VERIFIED'
+        ) SELECT count(DISTINCT json_extract(m.payload,'$.road_id')) FROM records m JOIN award_projects a
+        ON json_extract(m.payload,'$.project_id')=a.project_id WHERE m.kind='match' AND m.status='PENDING_REVIEW'
+        AND json_extract(m.payload,'$.match_type')='PROJECT_ROAD'""")
+    counts['road_ids_with_verified_award_candidate_links'] = coverage_query.fetchone()[0]
+    counts['projects_with_verified_publication_details'] = db.conn.execute("SELECT count(*) FROM records WHERE kind='project' AND json_extract(payload,'$.published_detail_status')='VERIFIED_PUBLICATION'").fetchone()[0]
+    counts['contracts_with_documented_work_start'] = sum(bool(r['payload'].get('actual_start_date') or r['payload'].get('concession_start')) for r in db.search('contract') if r['status']=='VERIFIED')
+    counts['contracts_with_actual_completion_date'] = sum(bool(r['payload'].get('actual_completion_date')) for r in db.search('contract') if r['status']=='VERIFIED')
     checks = {}
     for group, cases in (controls or {}).items():
         results = []

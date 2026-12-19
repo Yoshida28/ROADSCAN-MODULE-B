@@ -86,6 +86,20 @@ def main():
     sub = commands.add_parser('import-gcc-gis')
     sub.add_argument('directory')
     commands.add_parser('match-project-roads')
+    sub=commands.add_parser('import-indexed-award-observations')
+    sub.add_argument('manifest')
+    sub.add_argument('directory')
+    sub=commands.add_parser('collect-gcc-project-details')
+    sub.add_argument('directory')
+    sub.add_argument('--workers', type=int, default=4)
+    sub.add_argument('--limit', type=int)
+    sub=commands.add_parser('collect-gcc-contractor-histories')
+    sub.add_argument('directory')
+    sub.add_argument('manifest')
+    sub.add_argument('--workers', type=int, default=4)
+    sub=commands.add_parser('corroborate-state-highways')
+    sub.add_argument('file')
+    commands.add_parser('extend-bypass-scope')
     sub=commands.add_parser('verify-itel-corridor')
     sub.add_argument('file')
     sub=commands.add_parser('verify-municipal-vesting')
@@ -165,6 +179,21 @@ def main():
                 result['complete_streets_package2'] = import_complete_streets_package2(db, args.directory)
             if all((Path(args.directory) / name).is_file() for name in ('nhai-bypass-major-award-2024.pdf', 'nhai-bypass-major-progress-2025.pdf')):
                 result['bypass_major_award'] = import_bypass_major_award(db, args.directory)
+        elif op == 'import-indexed-award-observations':
+            from .awards import import_indexed_award_observations
+            result = import_indexed_award_observations(db, args.manifest, args.directory)
+        elif op == 'collect-gcc-project-details':
+            from .gcc_public import collect_project_details
+            result = collect_project_details(db, args.directory, args.workers, args.limit)
+        elif op == 'collect-gcc-contractor-histories':
+            from .gcc_public import collect_contractor_histories
+            result = collect_contractor_histories(db, args.directory, load(args.manifest), args.workers)
+        elif op == 'corroborate-state-highways':
+            from .gcc import corroborate_state_highways
+            result = corroborate_state_highways(db, args.file)
+        elif op == 'extend-bypass-scope':
+            from .pilot_evidence import extend_reviewed_bypass_scope
+            result = extend_reviewed_bypass_scope(db)
         elif op == 'verify-itel-corridor':
             from .pilot_evidence import verify_itel_corridor
             result = verify_itel_corridor(db, args.file)

@@ -174,12 +174,20 @@ def match_project_roads(db):
         if not ward:
             continue
         title = ' ' + words(p.get('name')) + ' '
+        # Junction names after an explicit scope boundary describe endpoints, not the road being worked on.
+        target = re.split(r'\bfrom\s+(?:the\s+)?(?:junction|jn|junc|km)\b', title, maxsplit=1)[0].rstrip() + ' '
         for road in by_ward.get(str(ward).lstrip('0'), []):
             name = words(road['payload']['name'])
             if len(name) < 5 or ' ' + name + ' ' not in title:
                 continue
             identity = f"project:{project['id']}:{road['id']}"
-            if db.get('match', identity):
+            prior = db.get('match', identity)
+            if ' ' + name + ' ' not in target:
+                if prior and prior['status'] == 'PENDING_REVIEW':
+                    data = prior['payload'] | {'reviewer_notes': 'Endpoint-only mention in work title; road scope not established.'}
+                    matches.append(('match', identity, data, prior['source_id'], 'EXPIRED'))
+                continue
+            if prior:
                 continue
             data = {'match_type': 'PROJECT_ROAD', 'project_id': project['id'], 'road_id': road['id'],
                     'criteria': {'normalized_name_in_title': True, 'ward_match': True},
@@ -187,7 +195,7 @@ def match_project_roads(db):
                     'reviewer_notes': 'Candidate only; verify work package limits, contract and dates.'}
             matches.append(('match', identity, data, project['source_id'], 'PENDING_REVIEW'))
     db.put_many(matches)
-    return len(matches)
+    return sum(record[-1] == 'PENDING_REVIEW' for record in matches)
 
 
 def verify_municipal_jurisdiction(db, department_path, url):
@@ -262,3 +270,65 @@ def verify_municipal_vesting(db, path):
     if records:
         db.put_many(records)
     return {'corroborated_municipal_vesting_segments': count, 'source_id': source}
+
+
+def corroborate_state_highways(db, path):
+    """Use declared government routes, GCC highway classification and aligned OSM route refs."""
+    import re
+    from PyPDF2 import PdfReader
+    reader = PdfReader(str(path))
+    pages = {i + 1: ' '.join(reader.pages[i].extract_text().split()) for i in (0, 1, 3, 4)}
+    if 'List of Government Roads under the Tamil Nadu Highways Act' not in pages[1]:
+        raise ValueError('Expected 2023 government highway declaration')
+    # Restrict to routes declared over the city or starting at zero; exclude known overlapping concessions.
+    rules = {
+        'SH2': (2, 'Inner Ring Road (SH-2)', 'Inner Ring Road', 0, 25.2, ('inner ring road', 'jawaharlal nehru road', '100 feets road', '200 feets ring road', '200 ft road ring road', '200 feet road ring road')),
+        'SH2A': (2, 'Southern Sector of Inner Ring Road (SH- 2A)', 'Southern Sector Inner Ring Road', 0, 5, ('inner ring road',)),
+        'SH109': (2, 'Pallavaram-Thoraipakkam Road (SH-109)', 'Pallavaram–Thoraipakkam Road', 0, 10.62, ('radial road', 'pallavaram thoraipakkam')),
+        'SH48A': (2, 'Mount Medavakkam Road (SH -48A)', 'Mount Medavakkam Road', 0, 9.1, ('medavakkam main road',)),
+        'SH48B': (2, 'Taramani Link Road (SH -48B)', 'Taramani Link Road', 0, 3.63, ('taramani', 'tharamani')),
+        'SH48C': (2, 'Velachery byepass Road (SH -48C)', 'Velachery Bypass Road', 0, 1.9, ('100 feet bypass road', '100ft road velachery', 'velachery bypass')),
+        'SH111': (4, 'Madhavaram- Red Hills Road (SH 111)', 'Madhavaram–Red Hills Road', 0, 9.6, ('mrh road', 'm.r.h.road', 'madhavaram to redhills')),
+        'SHU86': (2, 'Grand Western Trunk Road (NH-4) (SHU-86)', 'Grand Western Trunk Road', 0, 13.8, ('evr', 'e.v.r', 'poonamallee highway', 'poonamallee high way', 'poovai high road')),
+        'SHU88': (2, 'Grand Southern Trunk Road (NH-45) (SHU-88)', 'Grand Southern Trunk Road', 0, 28, ('anna salai', 'gst road', 'g.s.t. road')),
+    }
+    normalize = lambda value: re.sub(r'[^a-z0-9]', '', str(value).casefold())
+    for ref, (page, phrase, *_rest) in rules.items():
+        if normalize(phrase) not in normalize(pages[page]):
+            raise ValueError(f'Gazette route missing: {ref}')
+    source = db.add_document(path, 'Tamil Nadu Highways and Minor Ports Department',
+        'https://stationeryprinting.tn.gov.in/gazette/2023/37_II_2_A_Sup_2023.pdf', '2023-09-13')
+    if not db.verified('authority', 'tn-highways'):
+        raise ValueError('State highways authority must be verified')
+    rule_refs = {normalize(ref): ref for ref in rules}
+    records = []; counts = {}
+    for row in db.search('segment'):
+        p = row['payload']; name = str(p.get('name','')).casefold()
+        if row['status'] != 'VERIFIED' or p.get('type_as_published') != 'Highways' or p.get('ownership_authority_id') or p.get('maintenance_authority_id'):
+            continue
+        matches = db.conn.execute("""SELECT * FROM records WHERE kind='match' AND json_extract(payload,'$.segment_id')=?
+            AND json_extract(payload,'$.osm_id') IS NOT NULL AND status NOT IN ('REJECTED','EXPIRED','CONFLICTED')""", (row['id'],))
+        corroborated = {}
+        for raw in matches:
+            m = db.decode(raw)['payload']; c = m.get('criteria', {})
+            if c.get('geometry_fraction',0)<.6 or c.get('direction_alignment',0)<.75 or c.get('distance_m',999)>8:
+                continue
+            way = db.get('osm', m['osm_id'])
+            if not way or way['status'] in {'CONFLICTED','REJECTED','EXPIRED'}:
+                continue
+            ref = rule_refs.get(normalize(way['payload'].get('ref')))
+            if ref and any(alias in name for alias in rules[ref][5]):
+                corroborated.setdefault(ref, []).append(way)
+        if len(corroborated) != 1:
+            continue
+        ref, ways = next(iter(corroborated.items())); page, _, route, start, end, _ = rules[ref]
+        evidence = sorted({source, row['source_id'], *[w['source_id'] for w in ways]})
+        data = p | {'ownership_authority_id':'tn-highways', 'ownership_status':'CORROBORATED_GOVERNMENT_HIGHWAY',
+            'ownership_classification':'DECLARED_GOVERNMENT_HIGHWAY', 'ownership_source_ids':evidence,
+            'ownership_basis':f'2023 gazette lists {route} ({ref}) as a government highway; GCC classification and aligned OSM route reference corroborate this segment. Individual parcel title and subsequent transfer orders remain unverified.',
+            'ownership_source_page':page, 'declared_highway_ref':ref, 'declared_highway_chainage_km':[start,end],
+            'candidate_maintenance_authority_id':'tn-highways', 'authority_basis':'Declared government highway; current segment-level maintenance delegation requires confirmation',
+            'authority_source_ids':evidence, 'highway_osm_refs':[w['id'] for w in ways]}
+        records.append(('segment',row['id'],data,row['source_id'],'VERIFIED')); counts[ref]=counts.get(ref,0)+1
+    db.put_many(records)
+    return {'corroborated_government_highway_segments':len(records),'by_route':counts,'source_id':source}

@@ -1,32 +1,37 @@
 {
   "coverage": {
     "verified_road_segments": 56515,
-    "verified_authority_segments": 53866,
+    "verified_authority_segments": 53867,
     "ownership_evidence": {
+      "CORROBORATED_GOVERNMENT_HIGHWAY": 175,
       "CORROBORATED_STATUTORY_VESTING": 53834,
-      "DOCUMENTED_AUTHORITY_SCOPE": 4,
+      "DOCUMENTED_AUTHORITY_SCOPE": 5,
       "PRIVATE": 1674,
-      "UNKNOWN": 1003
+      "UNKNOWN": 827
     },
     "osm_search_outcomes": {
       "MULTIPLE_CANDIDATES": 24812,
       "SINGLE_CANDIDATE": 26513,
       "UNMATCHED": 5190
     },
-    "document_count": 89,
+    "document_count": 882,
     "award_roles": {
       "AWARDED": 79,
-      "EXECUTING": 52,
+      "EXECUTING": 248,
       "SELECTED": 1
     },
-    "verified_assignments": 5,
-    "verified_obligations": 12
+    "verified_assignments": 6,
+    "verified_obligations": 12,
+    "road_ids_with_verified_award_candidate_links": 118,
+    "projects_with_verified_publication_details": 769,
+    "contracts_with_documented_work_start": 246,
+    "contracts_with_actual_completion_date": 167
   },
   "records": [
     {
       "kind": "assignment",
       "status": "VERIFIED",
-      "count": 5
+      "count": 6
     },
     {
       "kind": "authority",
@@ -35,8 +40,13 @@
     },
     {
       "kind": "award",
+      "status": "PENDING_REVIEW",
+      "count": 5
+    },
+    {
+      "kind": "award",
       "status": "VERIFIED",
-      "count": 132
+      "count": 328
     },
     {
       "kind": "boundary",
@@ -45,23 +55,33 @@
     },
     {
       "kind": "contract",
+      "status": "PENDING_REVIEW",
+      "count": 5
+    },
+    {
+      "kind": "contract",
       "status": "VERIFIED",
-      "count": 131
+      "count": 327
+    },
+    {
+      "kind": "contractor",
+      "status": "PENDING_REVIEW",
+      "count": 2
     },
     {
       "kind": "contractor",
       "status": "VERIFIED",
-      "count": 82
+      "count": 89
     },
     {
       "kind": "match",
       "status": "EXPIRED",
-      "count": 1749
+      "count": 1797
     },
     {
       "kind": "match",
       "status": "PENDING_REVIEW",
-      "count": 151705
+      "count": 151805
     },
     {
       "kind": "obligation",
@@ -86,12 +106,17 @@
     {
       "kind": "project",
       "status": "EXTRACTED",
-      "count": 905
+      "count": 769
+    },
+    {
+      "kind": "project",
+      "status": "PENDING_REVIEW",
+      "count": 5
     },
     {
       "kind": "project",
       "status": "VERIFIED",
-      "count": 77
+      "count": 633
     },
     {
       "kind": "road",

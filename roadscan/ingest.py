@@ -232,21 +232,33 @@ def import_gcc_project_detail(db, path, url):
             'category': fields.get('Category'), 'subcategory': fields.get('Sub Category'),
             'issuing_authority_id': 'gcc', 'published_fields': fields,
             'detail_source_id': source, 'listing_source_id': existing['source_id'] if existing else None}
-    if fields.get('Completed Date'):
-        from datetime import datetime
-        data['actual_completion_date'] = datetime.strptime(fields['Completed Date'], '%d-%m-%Y').date().isoformat()
-    # Preserve the list revision before storing the supplementary detail.
-    db.put('project', identity, data, existing['source_id'] if existing else source, 'EXTRACTED')
+    from datetime import datetime
+    for label, key in [('Estimate Date', 'estimate_date'), ('Completed Date', 'actual_completion_date')]:
+        try:
+            value = datetime.strptime(fields.get(label, ''), '%d-%m-%Y').date().isoformat()
+        except ValueError:
+            continue
+        if existing and existing['payload'].get(key) not in (None, value):
+            data.setdefault('date_discrepancies', {})[key] = [existing['payload'][key], value]
+            data[key] = existing['payload'][key]
+        else:
+            data[key] = value
+    data['published_detail_status'] = 'VERIFIED_PUBLICATION'
+    # Preserve documented project scope and verification status when adding a supplemental source.
+    db.put('project', identity, data, existing['source_id'] if existing else source, existing['status'] if existing else 'EXTRACTED')
     return identity
 
 
-def import_gcc_contractor_history(db, path, url):
+def import_gcc_contractor_history(db, path, url, verify_publication=False):
     """Preserve every estimate and work-order line, including multi-project contracts."""
     from collections import defaultdict
     from bs4 import BeautifulSoup
     from urllib.parse import urlparse, parse_qs
     from datetime import datetime
 
+    if verify_publication and (urlparse(url).hostname != 'erp.chennaicorporation.gov.in' or not urlparse(url).path.endswith('/ContractorListDet.jsp')):
+        raise ValueError('Verification requires the official GCC work-order history endpoint')
+    status = 'VERIFIED' if verify_publication else 'EXTRACTED'
     query = parse_qs(urlparse(url).query)
     code = query.get('ContCode', [''])[0]
     name = query.get('ContName', [''])[0]
@@ -272,7 +284,7 @@ def import_gcc_contractor_history(db, path, url):
         raise ValueError('No contractor work orders found in saved response')
     contractor = 'gcc:' + code
     records = [('contractor', contractor, {'name': name, 'gcc_contractor_code': code,
-                'identity_scope': 'Published GCC contractor code and display name'}, source, 'EXTRACTED')]
+                'identity_scope': 'Published GCC contractor code and display name'}, source, status)]
     for order, entries in groups.items():
         contract = 'gcc:' + order
         project_ids = sorted({'gcc:' + fields['Estimate Number'] for fields in entries})
@@ -287,16 +299,50 @@ def import_gcc_contractor_history(db, path, url):
                     project_data['actual_completion_date'] = datetime.strptime(completed, '%d/%m/%Y').date().isoformat()
                 except ValueError:
                     pass
-            records.append(('project', project, project_data, source, 'EXTRACTED'))
+            for label,key in [('Work Commencement date','actual_start_date'),('Expected Completion date','scheduled_completion_date')]:
+                try:
+                    project_data[key] = datetime.strptime(fields.get(label,''), '%d/%m/%Y').date().isoformat()
+                except ValueError:
+                    pass
+            project_data['documented_work_order'] = order
+            existing = db.get('project', project)
+            if existing and existing['status'] == 'VERIFIED':
+                project_data = project_data | existing['payload']
+                project_data['work_order_history_source_id'] = source
+                records.append(('project', project, project_data, existing['source_id'], 'VERIFIED'))
+            else:
+                records.append(('project', project, project_data, source, status))
         contract_data = {'project_ids': project_ids, 'contractor_id': contractor, 'work_order_number': order,
                          'issuer_id': 'gcc', 'published_lines': entries, 'maintenance_status': 'UNKNOWN'}
         award_data = {'project_ids': project_ids, 'contract_id': contract, 'contractor_id': contractor,
                       'role': 'EXECUTING', 'work_order_number': order, 'award_source_id': source}
+        # A package may contain multiple estimates with different actual completion dates.
+        for label,key in [('Work Commencement date','actual_start_date'),('Expected Completion date','scheduled_completion_date'),('Work Completion date','actual_completion_date')]:
+            values = {r.get(label,'') for r in entries}
+            if len(values) == 1:
+                try:
+                    contract_data[key] = datetime.strptime(values.pop(), '%d/%m/%Y').date().isoformat()
+                except ValueError:
+                    pass
+        periods = {r.get('Contractor Period','') for r in entries}
+        if len(periods) == 1 and next(iter(periods)).isdigit():
+            contract_data['work_period_days_as_published'] = int(next(iter(periods)))
+        values = {r.get('Tender Finalized Value For WO','') for r in entries}
+        if len(values) == 1 and next(iter(values)):
+            contract_data['accepted_value_inr'] = next(iter(values))
         if len(project_ids) == 1:
             contract_data['project_id'] = award_data['project_id'] = project_ids[0]
-        records.extend([('contract', contract, contract_data, source, 'EXTRACTED'),
-                        ('award', contract, award_data, source, 'EXTRACTED')])
-    db.put_many(records)
+        records.extend([('contract', contract, contract_data, source, status),
+                        ('award', contract, award_data, source, status)])
+    checked = []
+    for kind, identity, payload, evidence, record_status in records:
+        existing = db.get(kind, identity)
+        if existing and existing['status'] == 'CONFLICTED':
+            record_status = 'CONFLICTED'
+        if kind in {'contract','award'} and existing and existing['payload'].get('contractor_id') not in (None, payload.get('contractor_id')):
+            record_status = 'CONFLICTED'
+        checked.append((kind, identity, payload, evidence, record_status))
+    db.put_many(checked)
     return sum(len(rows) for rows in groups.values())
 
 

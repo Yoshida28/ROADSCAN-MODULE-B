@@ -404,3 +404,45 @@ def verify_itel_corridor(db, path):
     records.append(('project', project['id'], payload, project['source_id'], 'VERIFIED'))
     db.put_many(records)
     return {'verified_operating_authority_segments': len(segment_ids), 'project_id': project['id']}
+
+
+def extend_reviewed_bypass_scope(db):
+    """Extend the concession only where the named GCC mainline is fully corroborated."""
+    from .core import lines, distance
+    identity = 'gcc-road:99768:2'
+    project_id = 'nhai:chennai-bypass-tot-2026'
+    major_id = 'nhai:chennai-bypass-major-maintenance'
+    segment = db.verified('segment',identity)
+    parent = db.verified('segment','gcc-road:99768:12')
+    project = db.verified('project',project_id)
+    major = db.verified('project',major_id)
+    template = db.verified('assignment',project_id+':gcc-road:99768:12')
+    if not all((segment,parent,project,major,template)) or segment['payload'].get('name') != 'Chennai Bypass':
+        raise ValueError('Missing reviewed concession and mainline segment')
+    if identity in project['payload'].get('segment_ids',[]):
+        return {'new_verified_assignments':0}
+    ways = [db.get('osm',x) for x in ('way/78167601','way/1451892604')]
+    if any(not way or way['status'] in {'REJECTED','EXPIRED','CONFLICTED'} or way['payload'].get('highway') not in {'trunk','motorway'} or way['payload'].get('oneway')!='yes' or 'chennai bypass' not in way['payload'].get('name','').casefold() for way in ways):
+        raise ValueError('Mainline OSM evidence changed')
+    max_distance = 0
+    for line in lines(segment['payload']['geometry']):
+        for a,b in zip(line,line[1:]):
+            steps=max(1,int(max(abs(b[0]-a[0]),abs(b[1]-a[1]))*111000/12)+1)
+            for i in range(steps+1):
+                point=[a[0]+(b[0]-a[0])*i/steps,a[1]+(b[1]-a[1])*i/steps]
+                max_distance=max(max_distance,min(distance(point,w['payload']['geometry']) for w in ways))
+    if max_distance>8:
+        raise ValueError('Mainline geometry cannot be fully corroborated')
+    p=segment['payload'] | {key:parent['payload'][key] for key in ('maintenance_authority_id','ownership_authority_id','authority_status','authority_basis')}
+    p.update(authority_source_ids=sorted({*parent['payload']['authority_source_ids'],*[w['source_id'] for w in ways]}),
+        mainline_osm_ids=[w['id'] for w in ways],source_review_max_vertex_distance_m=round(max_distance,2))
+    records=[('segment',identity,p,segment['source_id'],'VERIFIED')]
+    for r in (project,major):
+        payload=r['payload'] | {'segment_ids':r['payload']['segment_ids']+[identity],
+            'geometry':{'type':'MultiLineString','coordinates':r['payload']['geometry']['coordinates']+lines(p['geometry'])},
+            'geometry_coverage':'Five reviewed GCC mainline carriageway segments within the full declared corridor'}
+        records.append(('project',r['id'],payload,r['source_id'],'VERIFIED'))
+    assignment=template['payload'] | {'segment_id':identity,'geometry':p['geometry']}
+    records.append(('assignment',project_id+':'+identity,assignment,template['source_id'],'VERIFIED'))
+    db.put_many(records)
+    return {'new_verified_assignments':1,'max_sample_distance_m':round(max_distance,2)}

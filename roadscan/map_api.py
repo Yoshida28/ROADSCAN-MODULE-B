@@ -52,7 +52,7 @@ def segment_details(db, identity):
         AND json_extract(payload,'$.match_type')='PROJECT_ROAD') ORDER BY id""", (identity, p.get('road_id')))]
     assignments = [db.decode(row) for row in db.conn.execute("""SELECT * FROM records WHERE kind='assignment'
         AND json_extract(payload,'$.segment_id')=? ORDER BY id""", (identity,))]
-    project_ids = {r['payload'].get('project_id') for r in assignments + matches}
+    project_ids = {r['payload'].get('project_id') for r in assignments + matches if r['status'] not in {'REJECTED','EXPIRED','CONFLICTED'}}
     project_ids.update(row[0] for row in db.conn.execute("""SELECT records.id FROM records,
         json_each(json_extract(payload,'$.segment_ids')) AS scope WHERE kind='project' AND scope.value=?""", (identity,)))
     project_ids.discard(None)

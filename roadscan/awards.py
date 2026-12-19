@@ -68,3 +68,49 @@ def import_council_pdf(db, path, url):
         raise ValueError(f'Expected 63 published award rows; parsed {len(rows)}')
     source = db.add_document(path,'Greater Chennai Corporation',url,'2021-09-26')
     return import_resolution_awards(db,rows,source)
+
+
+def import_indexed_award_observations(db, manifest, directory):
+    """Retain official indexed award observations pending original-file retrieval."""
+    import json
+    from pathlib import Path
+    from urllib.parse import urlparse
+    directory = Path(directory); directory.mkdir(parents=True, exist_ok=True)
+    records = []
+    for item in json.loads(Path(manifest).read_text()):
+        url = item['source_url']
+        if urlparse(url).hostname != 'tntenders.gov.in' or item['source_archive_status'] != 'INDEXED_OFFICIAL_DOCUMENT_ORIGINAL_DOWNLOAD_UNAVAILABLE':
+            raise ValueError('Expected official indexed award observation')
+        project = 'gcc-indexed:' + item['file_reference']
+        contractor = 'gcc-indexed:' + hashlib.sha256(item['contractor_name'].casefold().encode()).hexdigest()[:16]
+        path = directory / (item['file_reference'].replace('/','-') + '.json')
+        path.write_text(json.dumps(item,indent=2)+'\n')
+        source = db.add_document(path, 'ROADSCAN reviewed official Tamil Nadu tender portal observation', url)
+        common = {'source_archive_status': item['source_archive_status'], 'review_notes': item['review_notes']}
+        status = 'PENDING_REVIEW'
+        records.extend([
+            ('contractor',contractor,{'name':item['contractor_name'],**common},source,status),
+            ('project',project,{'name':item['name'],'division':item['ward'],'zone':item['zone'],'category':'ROAD_CUT_RESTORATION','issuing_authority_id':'gcc',**common},source,status),
+            ('contract',project,{'project_id':project,'contractor_id':contractor,'file_reference':item['file_reference'],
+                'work_period_months':item['work_period_months'],'accepted_value_inr':item['accepted_value_inr'],
+                'maintenance_status':'UNKNOWN','agreement_signed_date':None,**common},source,status),
+            ('award',project,{'project_id':project,'contract_id':project,'contractor_id':contractor,'role':'AWARDED',
+                'award_date':item['letter_date'],'approval_date':item['acceptance_date'],'accepted_value_inr':item['accepted_value_inr'],
+                'award_source_id':source,**common},source,status)])
+    # Recollection must not downgrade any independently verified source revision.
+    db.put_many([r for r in records if not db.verified(r[0],r[1])])
+    # Explicitly reviewed name variants from the official GCC road inventory; these are candidates, not scope verification.
+    candidates = 0
+    for reference, road_id, ward, name in [
+        ('B4/6474-29/2025','gcc-road:81695','194','MAHATMA GANDHI NAGAR 1ST MAIN ROAD'),
+        ('B1/6433-18/2025','gcc-road:82779','195','AAZHKANDESWARAR NAGAR MAIN ROAD'),
+        ('B1/6433-19/2025','gcc-road:97578','195','Aazhkandeswarar Nagar Rajeshwari Street')]:
+        project_id = 'gcc-indexed:Z.O.XV.C.NO.' + reference
+        project, road = db.get('project',project_id), db.verified('road',road_id)
+        if not project or not road or str(road['payload'].get('ward')).lstrip('0') != ward or road['payload'].get('name') != name:
+            continue
+        db.put_many([('match',f'project:{project_id}:{road_id}',{'match_type':'PROJECT_ROAD','project_id':project_id,'road_id':road_id,
+            'criteria':{'reviewed_name_variant':True,'ward_match':True},'project_source_id':project['source_id'],'road_source_id':road['source_id'],
+            'reviewer_notes':'Official indexed road-cut award and GCC name/ward corroborate a candidate; original award file, precise work limits and maintenance terms are not established.'},project['source_id'],'PENDING_REVIEW')],preserve_reviewed_matches=True)
+        candidates += 1
+    return {'indexed_award_observations':len(records)//4,'reviewed_road_candidates':candidates,'original_archive_status':'UNAVAILABLE'}
