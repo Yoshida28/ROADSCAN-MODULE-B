@@ -50,3 +50,11 @@ class ApiTests(unittest.TestCase):
             self.assertEqual(detail['sources'][0]['id'], source)
             self.assertEqual(client.get('/api/map/segments/unknown').status_code, 404)
             self.assertEqual(client.get(f'/api/documents/{source}/download').data, b'source document')
+
+    def test_lightweight_geometry_preserves_endpoints_and_original(self):
+        from roadscan.map_api import simplify_line
+        line = [[80.20, 13.05], [80.201, 13.050001], [80.202, 13.05]]
+        self.assertEqual(simplify_line(line), [line[0], line[-1]])
+        self.assertEqual(len(line), 3)
+        bent = [[80.20, 13.05], [80.201, 13.051], [80.202, 13.05]]
+        self.assertEqual(simplify_line(bent), bent)

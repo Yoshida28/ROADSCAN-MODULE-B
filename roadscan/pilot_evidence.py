@@ -362,3 +362,45 @@ def import_bypass_major_award(db, source_directory):
     db.put_many(records)
     return {'verified_award': project, 'loa_date': '2024-01-23', 'start_date': '2024-05-03',
             'defect_specific_obligation': 'UNKNOWN'}
+
+
+def verify_itel_corridor(db, path):
+    """Corroborate the published ITEL operating remit on classified Phase-I GCC road geometry."""
+    from bs4 import BeautifulSoup
+    from .core import lines
+
+    text = ' '.join(BeautifulSoup(Path(path).read_bytes(), 'html.parser').get_text(' ', strip=True).casefold().split())
+    if not all(phrase in text for phrase in ('responsible for project implementation, operations and maintenance of it corridor',
+                                             'madhya kailash temple junction', 'siruseri')):
+        raise ValueError('Official IT Corridor operating scope is missing')
+    project = db.verified('project', 'tnrdc:itel')
+    if not project:
+        raise ValueError('Import the verified TNRDC project evidence first')
+    source = db.add_document(path, 'Tamil Nadu Road Development Company', 'https://tnrdc.com/it-corridor-project/')
+    db.put('authority', 'itel', {'name': 'IT Expressway Limited (ITEL)', 'role': 'Published IT Corridor operating and maintenance entity',
+           'managing_associate_id': 'tnrdc', 'official_website': 'https://itel.tnrdc.com/',
+           'verification_scope': 'Published corridor management role; contract-specific defect obligations and operative dates require additional evidence'}, source, 'VERIFIED')
+    records, segment_ids, geometry = [], [], []
+    for row in db.search('segment'):
+        p = row['payload']
+        if row['status'] != 'VERIFIED' or p.get('type_as_published') != 'TNRDC' or p.get('road_id') not in {'gcc-road:78449', 'gcc-road:98016'}:
+            continue
+        if p.get('name') not in {'Rajiv Gandhi Salai', 'Rajiv Gandhi Salai(OMR)'} or str(p.get('ward')) not in {'178', '199'}:
+            continue
+        shape = lines(p['geometry'])
+        if not all(80.22 <= x <= 80.26 and 12.87 <= y <= 13.0 for line in shape for x, y in line):
+            continue
+        if p.get('maintenance_authority_id') not in (None, 'itel'):
+            continue
+        data = p | {'maintenance_authority_id': 'itel', 'authority_status': 'VERIFIED', 'authority_source_ids': [source, row['source_id']],
+                    'authority_basis': 'Official GCC TNRDC-classified OMR segments in reviewed Phase-I corridor plus TNRDC published ITEL operating remit',
+                    'public_maintenance_duty': 'ITEL is the documented corridor operation and maintenance entity; signed work-specific clauses and operative term remain unavailable.'}
+        records.append(('segment', row['id'], data, row['source_id'], 'VERIFIED'))
+        segment_ids.append(row['id']); geometry.extend(shape)
+    if not segment_ids:
+        raise ValueError('No corroborated Phase-I road geometry found')
+    payload = project['payload'] | {'segment_ids': sorted(segment_ids), 'geometry': {'type': 'MultiLineString', 'coordinates': geometry},
+        'scope_source_ids': [source, project['source_id']], 'geometry_coverage': 'Reviewed GCC TNRDC-classified portions of Phase-I only'}
+    records.append(('project', project['id'], payload, project['source_id'], 'VERIFIED'))
+    db.put_many(records)
+    return {'verified_operating_authority_segments': len(segment_ids), 'project_id': project['id']}

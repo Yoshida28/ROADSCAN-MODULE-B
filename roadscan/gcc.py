@@ -226,3 +226,39 @@ def verify_municipal_jurisdiction(db, department_path, url):
     if records:
         db.put_many(records)
     return {'new_verified_segments':count,'new_verified_road_ids':len(roads)}
+
+
+def verify_municipal_vesting(db, path):
+    """Corroborate statutory municipal street vesting; cadastral title is separate."""
+    from PyPDF2 import PdfReader
+
+    source_url = 'https://www.tnurbantree.tn.gov.in/wp-content/uploads/2023/07/Act-2023.pdf'
+    text = ' '.join(PdfReader(str(path)).pages[89].extract_text().casefold().split())
+    required = ('vesting of public streets', 'shall vest in that municipality', 'state government or the central government',
+                'the municipality shall maintain all public streets')
+    if not all(phrase in text for phrase in required) or not db.verified('authority', 'gcc'):
+        raise ValueError('Official municipal vesting and authority evidence required')
+    source = db.add_document(path, 'Tamil Nadu Municipal Administration Department', source_url)
+    records = []
+    count = 0
+    for raw in db.conn.execute("""SELECT * FROM records WHERE kind='segment' AND status='VERIFIED'
+        AND json_extract(payload,'$.maintenance_authority_id')='gcc'
+        AND json_extract(payload,'$.authority_status')='VERIFIED'
+        AND json_extract(payload,'$.type_as_published') IN ('Interior','BRR')
+        AND json_extract(payload,'$.source_department') IN ('E/R','E','R')
+        AND json_extract(payload,'$.ownership_authority_id') IS NULL""").fetchall():
+        row = db.decode(raw)
+        payload = row['payload'] | {
+            'ownership_authority_id': 'gcc', 'ownership_status': 'CORROBORATED_STATUTORY_VESTING',
+            'ownership_classification': 'MUNICIPAL_PUBLIC_STREET', 'ownership_source_ids': [source, row['source_id']],
+            'ownership_basis': 'Section 118 of Tamil Nadu Urban Local Bodies Act and official GCC municipal road classification. State/Central property and withdrawals from municipal control are exceptions; individual parcel title has not been checked.',
+            'ownership_source_page': 90,
+            'public_maintenance_duty': 'Section 118(3) provides municipal maintenance duty for public streets vested in the municipality.',
+            'maintenance_duty_source_id': source}
+        records.append(('segment', row['id'], payload, row['source_id'], 'VERIFIED'))
+        count += 1
+        if len(records) >= 2000:
+            db.put_many(records); records.clear()
+    if records:
+        db.put_many(records)
+    return {'corroborated_municipal_vesting_segments': count, 'source_id': source}

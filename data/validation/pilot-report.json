@@ -1,13 +1,19 @@
 {
   "coverage": {
     "verified_road_segments": 56515,
-    "verified_authority_segments": 53838,
+    "verified_authority_segments": 53866,
+    "ownership_evidence": {
+      "CORROBORATED_STATUTORY_VESTING": 53834,
+      "DOCUMENTED_AUTHORITY_SCOPE": 4,
+      "PRIVATE": 1674,
+      "UNKNOWN": 1003
+    },
     "osm_search_outcomes": {
       "MULTIPLE_CANDIDATES": 24812,
       "SINGLE_CANDIDATE": 26513,
       "UNMATCHED": 5190
     },
-    "document_count": 87,
+    "document_count": 89,
     "award_roles": {
       "AWARDED": 79,
       "EXECUTING": 52,
@@ -25,7 +31,7 @@
     {
       "kind": "authority",
       "status": "VERIFIED",
-      "count": 4
+      "count": 5
     },
     {
       "kind": "award",

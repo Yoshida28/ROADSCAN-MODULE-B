@@ -12,6 +12,7 @@ def pilot_report(db, controls=None, road_controls=None):
     assignments = db.search('assignment')
     obligations = db.search('obligation')
     counts = {'verified_road_segments': segments['total'], 'verified_authority_segments': segments['authority_verified'] or 0,
+              'ownership_evidence': dict(db.conn.execute("SELECT coalesce(json_extract(payload,'$.ownership_status'),json_extract(payload,'$.ownership_classification'),CASE WHEN json_extract(payload,'$.ownership_authority_id') IS NOT NULL THEN 'DOCUMENTED_AUTHORITY_SCOPE' ELSE 'UNKNOWN' END),count(*) FROM records WHERE kind='segment' AND status='VERIFIED' GROUP BY 1")),
               'osm_search_outcomes': match_counts, 'document_count': db.conn.execute('SELECT count(*) FROM documents').fetchone()[0],
               'award_roles': dict(Counter(r['payload'].get('role', 'UNKNOWN') for r in db.search('award') if r['status']=='VERIFIED')),
               'verified_assignments': sum(r['status']=='VERIFIED' for r in assignments),

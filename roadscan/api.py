@@ -47,7 +47,7 @@ def create_app(database='data/roadscan.sqlite3'):
     @app.get('/api/map/osm')
     def road_map_segments():
         kind = 'osm' if request.path.endswith('/osm') else 'segment'
-        response = jsonify(map_segments(registry(), kind))
+        response = jsonify(map_segments(registry(), kind, request.args.get('simplified') == '1'))
         response.headers['Vary'] = 'Accept-Encoding'
         if request.accept_encodings['gzip'] > 0:
             response.set_data(compress(response.get_data(), compresslevel=4))

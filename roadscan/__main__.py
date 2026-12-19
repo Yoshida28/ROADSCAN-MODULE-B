@@ -86,6 +86,10 @@ def main():
     sub = commands.add_parser('import-gcc-gis')
     sub.add_argument('directory')
     commands.add_parser('match-project-roads')
+    sub=commands.add_parser('verify-itel-corridor')
+    sub.add_argument('file')
+    sub=commands.add_parser('verify-municipal-vesting')
+    sub.add_argument('file')
     sub=commands.add_parser('verify-gcc-jurisdiction')
     sub.add_argument('file')
     sub.add_argument('--url',required=True)
@@ -161,6 +165,12 @@ def main():
                 result['complete_streets_package2'] = import_complete_streets_package2(db, args.directory)
             if all((Path(args.directory) / name).is_file() for name in ('nhai-bypass-major-award-2024.pdf', 'nhai-bypass-major-progress-2025.pdf')):
                 result['bypass_major_award'] = import_bypass_major_award(db, args.directory)
+        elif op == 'verify-itel-corridor':
+            from .pilot_evidence import verify_itel_corridor
+            result = verify_itel_corridor(db, args.file)
+        elif op == 'verify-municipal-vesting':
+            from .gcc import verify_municipal_vesting
+            result = verify_municipal_vesting(db, args.file)
         elif op == 'verify-gcc-jurisdiction':
             from .gcc import verify_municipal_jurisdiction
             result = verify_municipal_jurisdiction(db,args.file,args.url)

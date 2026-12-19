@@ -127,3 +127,9 @@ After an externally acknowledged complaint reaches `ACTION_TAKEN`, an operator c
 Open a consistent backup as the registry using `python -m roadscan --db backup.sqlite3 serve`. A backup includes documents, history, assessments, and complaint events.
 
 The NHAI award and implementation reports dated March 2024 and October 2025 corroborate the Chennai Bypass major maintenance contractor, LoA date, approved amount and appointed date. They do not disclose the full signed defect-specific obligations or operative end date. The map shows this project separately from the concessionaire's routine maintenance.
+
+### Road ownership and map detail
+
+`python -m roadscan verify-municipal-vesting data/sources/tn-ulb-act-2023.pdf` preserves the official government Act and records corroborated municipal public-street vesting (Section 118) for verified GCC interior and bus route roads with municipal classification. Individual land title and statutory exceptions remain to be checked; private streets and other authority roads are handled separately. The map shows named authorities, ownership classification, contractor/project link status, award and contract dates, and available maintenance terms directly. Missing contract clauses remain unknown. The overview loads simplified visual geometry with gzip, uses spatial grid culling while panning or zooming, and retrieves precise selected road geometry on demand.
+
+`python -m roadscan verify-itel-corridor data/sources/tnrdc-it-corridor.html` corroborates ITEL’s operating maintenance remit on reviewed GCC TNRDC-classified OMR segments in Phase I. The official project publication confirms the role; the signed agreement and operative dates remain outstanding.
