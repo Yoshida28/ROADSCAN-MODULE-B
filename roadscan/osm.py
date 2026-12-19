@@ -117,15 +117,44 @@ def _compare(samples, line, radius):
     return (covered / total if total else 0, aligned / covered if covered else 0, closest)
 
 
-def match_citywide(db, radius=20, limit=None):
-    """Index-based geometric matching with explicit review outcomes for every segment."""
+def match_citywide(db, radius=20, limit=None, workers=1):
+    """Match disjoint groups of road segments, with SQLite serializing batch writes."""
+    from concurrent.futures import ProcessPoolExecutor
+    from multiprocessing import get_context
+
+    if workers < 1 or radius <= 0 or (limit is not None and limit < 0):
+        raise ValueError('Workers and radius must be positive; limit must be nonnegative')
+    ids = [row[0] for row in db.conn.execute("SELECT id FROM records WHERE kind='segment' AND status='VERIFIED' ORDER BY id")]
+    if limit is not None:
+        ids = ids[:limit]
+    if workers == 1 or len(ids) < 2:
+        return _match_batch(db, ids, radius)
+    workers = min(workers, len(ids))
+    groups = [ids[index::workers] for index in range(workers)]
+    with ProcessPoolExecutor(max_workers=workers, mp_context=get_context('spawn')) as pool:
+        results = pool.map(_match_worker, [(db.path.resolve(), group, radius) for group in groups])
+        totals = None
+        for result in results:
+            totals = result if totals is None else {key: totals[key] + result[key] for key in totals}
+    return totals
+
+
+def _match_worker(args):
+    from .core import Registry
+
+    path, ids, radius = args
+    db = Registry(path)
+    try:
+        return _match_batch(db, ids, radius)
+    finally:
+        db.close()
+
+
+def _match_batch(db, ids, radius):
     import math
     from difflib import SequenceMatcher
     from .core import lines
 
-    ids = [row[0] for row in db.conn.execute("SELECT id FROM records WHERE kind='segment' AND status='VERIFIED' ORDER BY id")]
-    if limit is not None:
-        ids = ids[:limit]
     records = []
     stats = {'segments_processed':0,'unmatched':0,'single_candidate':0,'multiple_candidates':0,'candidate_pairs':0}
     for identity in ids:
@@ -197,12 +226,12 @@ def match_citywide(db, radius=20, limit=None):
                    'radius_m':radius}
         records.append(('match',f'osm-search:{identity}',summary,segment['source_id'],'PENDING_REVIEW'))
         if len(records)>=1000:
-            db.put_many(records)
+            db.put_many(records, preserve_reviewed_matches=True)
             records.clear()
         if stats['segments_processed'] % 5000 == 0:
             print(f"OSM cross-reference: {stats['segments_processed']}/{len(ids)} segments",flush=True)
     if records:
-        db.put_many(records)
+        db.put_many(records, preserve_reviewed_matches=True)
     return stats
 
 

@@ -137,10 +137,14 @@ class Registry:
     def put(self, kind, identity, payload, source_id=None, status='UNVERIFIED'):
         self.put_many([(kind, identity, payload, source_id, status)])
 
-    def put_many(self, records):
+    def put_many(self, records, preserve_reviewed_matches=False):
         with self.conn:
             self.conn.execute('BEGIN IMMEDIATE')
             for record in records:
+                if preserve_reviewed_matches and record[0] == 'match':
+                    prior = self.get('match', record[1])
+                    if prior and prior['status'] not in {'PENDING_REVIEW', 'UNVERIFIED', 'EXTRACTED'}:
+                        continue
                 self._put_record(*record)
 
     def _put_record(self, kind, identity, payload, source_id=None, status='UNVERIFIED'):

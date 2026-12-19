@@ -31,3 +31,13 @@ class CitywideMatchingTest(unittest.TestCase):
             self.assertGreater(scores['way/1'],scores.get('way/3',0))
             self.assertGreater(scores['way/2'],scores.get('way/3',0))
             self.assertEqual(db.get('match','osm-search:unmatched')['payload']['outcome'],'UNMATCHED')
+
+            parallel = match_citywide(db, workers=2)
+            self.assertEqual(parallel, result)
+            self.assertEqual(db.get('match','osm-search:unmatched')['payload']['outcome'],'UNMATCHED')
+
+            reviewed = db.get('match', 's:way/1')
+            db.put('match', reviewed['id'], reviewed['payload'], source, 'VERIFIED')
+            db.put_many([('match', reviewed['id'], reviewed['payload'], source, 'PENDING_REVIEW')],
+                        preserve_reviewed_matches=True)
+            self.assertEqual(db.get('match', reviewed['id'])['status'], 'VERIFIED')

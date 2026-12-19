@@ -51,10 +51,10 @@ Obtain an OSM PBF extract covering Chennai and the full GCC road extent from a s
 
 ```sh
 python -m roadscan import-osm-extract /path/to/chennai-region.osm.pbf --url 'SOURCE_URL'
-python -m roadscan match-osm-citywide
+python -m roadscan match-osm-citywide --workers 4
 ```
 
-The importer bounds extracted ways to the official road inventory extent plus a small buffer. The matcher produces review candidates; a geometric or name match alone is not a verified road identity. OSM data is © OpenStreetMap contributors and is available under the ODbL.
+The importer bounds extracted ways to the official road inventory extent plus a small buffer. The optional `--workers` argument distributes disjoint road groups across processes; SQLite serializes batch writes. The matcher produces review candidates; a geometric or name match alone is not a verified road identity. OSM data is © OpenStreetMap contributors and is available under the ODbL.
 
 ### Works, awards, and contract evidence
 
@@ -100,6 +100,9 @@ The validation summary was produced from the local working database, which is no
 At the time the local summary was prepared, it contained 37,054 verified GCC road IDs represented as 56,515 segments, and 87,839 extracted OSM ways from a regional PBF intersecting the GCC road extent. This is citywide extent coverage, not a claim that every road has a correct OSM counterpart; candidate matches still require review. GCC GIS geometry is publication-verified, not field-surveyed.
 
 Official documents supported 131 award/contract records and 81 contractor records in that local snapshot. Twelve obligation records represent source-documented maintenance roles, but do not all establish a currently enforceable, defect-specific duty. The snapshot includes verified assignments for selected corridors and GCC work, while many road-to-project links remain pending. Contractor responsibility is not established citywide. Check current source documents and dates before operational use.
+
+
+The latest four-process matching pass processed all 56,515 official segments: 26,513 had one candidate, 24,812 had multiple candidates, and 5,190 had none. These are search outcomes; the candidate links still require review. The October 2024 GCC council resolution 442/2024 additionally documents selection of Mars Construction for Complete Streets Package 2. The original Letter of Acceptance, signed agreement, operative maintenance clauses, and digitally reviewed route extent remain outstanding.
 
 Before a field pilot, independently review road matching and location accuracy against ground truth; resolve high-priority pending project/road links; obtain executed awards, agreements, completion and handover evidence, amendments, and active maintenance/DLP clauses; confirm operative scope and contacts with the relevant authority; and test the operator complaint and acknowledgement workflow. The included unit tests test software behavior, not Chennai-wide accuracy or legal responsibility.
 

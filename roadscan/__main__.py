@@ -90,6 +90,7 @@ def main():
     sub = commands.add_parser('match-osm-citywide')
     sub.add_argument('--radius', type=float, default=20)
     sub.add_argument('--limit', type=int)
+    sub.add_argument('--workers', type=int, default=1, help='Parallel matching processes (default: 1)')
     sub = commands.add_parser('import-osm-extract')
     sub.add_argument('file')
     sub.add_argument('--url', required=True)
@@ -138,7 +139,7 @@ def main():
             result = import_snapshot(db, args.directory)
         elif op == 'match-osm-citywide':
             from .osm import match_citywide
-            result = match_citywide(db, args.radius, args.limit)
+            result = match_citywide(db, args.radius, args.limit, args.workers)
         elif op == 'import-osm-extract':
             from .osm import import_osm_extract, official_bounds
             result = import_osm_extract(db, args.file, args.url, args.bounds or official_bounds(db))
@@ -146,9 +147,11 @@ def main():
             from .awards import import_council_pdf
             result = import_council_pdf(db, args.file, args.url)
         elif op == 'import-pilot-contract-evidence':
-            from .pilot_evidence import import_raajmarg, import_race_course, import_nhai_reports, import_tnrdc_report
+            from .pilot_evidence import import_raajmarg, import_race_course, import_nhai_reports, import_tnrdc_report, import_complete_streets_package2
             result = {'raajmarg':import_raajmarg(db,args.directory),'race_course':import_race_course(db,args.directory),
                       'nhai_reports':import_nhai_reports(db,args.directory),'tnrdc':import_tnrdc_report(db,args.directory)}
+            if (Path(args.directory) / 'gcc-council-resolution-2024-10-29.pdf').is_file():
+                result['complete_streets_package2'] = import_complete_streets_package2(db, args.directory)
         elif op == 'verify-gcc-jurisdiction':
             from .gcc import verify_municipal_jurisdiction
             result = verify_municipal_jurisdiction(db,args.file,args.url)

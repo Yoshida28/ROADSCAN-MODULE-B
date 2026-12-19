@@ -285,3 +285,31 @@ def import_tnrdc_report(db, root):
              'verification_scope':'Official TNRDC publication reports the agreement/maintenance role; exact operative dates and amendments require documents'},source,'VERIFIED')])
     db.put_many(records)
     return {'documented_concession_or_maintenance_roles':len(projects)}
+
+
+def import_complete_streets_package2(db, source_directory):
+    """Record a council-ratified selection, pending the issued LoA and agreement."""
+    source = _pdf_source(db, Path(source_directory), 'gcc-council-resolution-2024-10-29.pdf',
+        'Greater Chennai Corporation',
+        'https://chennaicorporation.gov.in/council/resolution/Council%20Resolution%2029.10.2024.pdf',
+        [152, 154], ['442/2024', 'S.P.D.C.No.B1/1376/2023', 'Mars Construction',
+        '44,68,76,562', 'Letter of Acceptance', 'Tollgate Metro Station'], '2024-10-29')
+    project = 'gcc:complete-streets-pkg2-442-2024'
+    contractor = 'gcc-res442-2024:mars-construction'
+    file_reference = 'S.P.D.C.No.B1/1376/2023'
+    db.put_many([
+        ('contractor', contractor, {'name': 'Mars Construction', 'identity_scope': 'Name as published in council resolution 442/2024', 'source_page': 152}, source, 'VERIFIED'),
+        ('project', project, {'name': 'Complete Streets Package 2: Thiruvotriyur High Road and Arunachaleswar Koil Street',
+            'category': 'ROAD_REDEVELOPMENT', 'issuing_authority_id': 'gcc', 'zone': '4', 'divisions': ['39', '40'],
+            'scope_as_published': ['Thiruvotriyur High Road: Tollgate Metro to New Washermanpet Metro',
+                'Arunachaleswar Koil Street: New Washermanpet Metro to QQ Scheme Road'],
+            'scope_status': 'DOCUMENTED_ENDPOINTS_GEOMETRY_PENDING', 'source_page': 152}, source, 'VERIFIED'),
+        ('tender', project, {'title': 'Complete Streets Package 2', 'file_reference': file_reference,
+            'issuing_authority_id': 'gcc', 'department': 'Special Project Department', 'zone': '4',
+            'submission_deadline': '2024-06-24', 'estimated_value_inr': 425716439, 'source_page': 152}, source, 'VERIFIED'),
+        ('award', project, {'project_id': project, 'contractor_id': contractor, 'tender_id': project,
+            'role': 'SELECTED', 'accepted_value_inr': 446876562, 'award_source_id': source, 'source_page': 154,
+            'approval_date': '2024-10-29', 'award_basis': 'Council ratified tender approval and authorization to issue LoA; issued LoA and signed agreement not available',
+            'maintenance_status': 'UNKNOWN'}, source, 'VERIFIED'),
+    ])
+    return {'verified_selection': project, 'maintenance_status': 'UNKNOWN'}
